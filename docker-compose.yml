@@ -1,0 +1,12 @@
+# Local run: docker compose up --build   → http://localhost:8080
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      API_URL: https://sea-lion-app-fykn7.ondigitalocean.app
+      SITE_HOST: examrankers.com
+      # SITE_URL: https://examrankers.com
+      APP_DEBUG: "0"
+    restart: unless-stopped

@@ -1,0 +1,40 @@
+# ExamRankers website: every URL that isn't a real file goes to index.php,
+# which picks the page (see the routes at the end of index.php).
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Templates, partials and data are only used by index.php: never served directly.
+    RewriteRule ^(pages|partials|data)(/|$) - [F,L]
+    RewriteRule ^(base|404|blog_post)\.php$ - [F,L]
+
+    # Real files (assets/...) are served as they are.
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Everything else: index.php.
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Cache images, CSS and JS for a month (their URLs change when the file does).
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 month"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/xml text/plain image/svg+xml
+</IfModule>
+
+# Optional settings for index.php (uncomment to use):
+# SetEnv API_URL https://sea-lion-app-fykn7.ondigitalocean.app
+# SetEnv SITE_URL https://examrankers.com
+# SetEnv APP_DEBUG 1
