@@ -11,7 +11,7 @@
 
 
 
-<?php if (!($legacy_assets ?? null)): ?><link rel="alternate" type="text/markdown" href="<?= BASE_PATH ?>/llms.txt" title="psofts for AI assistants"><?php endif; ?>
+<link rel="alternate" type="text/markdown" href="<?= BASE_PATH ?>/llms.txt" title="psofts for AI assistants">
 
 
 <meta name="theme-color" content="#3d2f6b">
@@ -28,12 +28,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
 
 
-<?php if (($legacy_assets ?? null)): ?>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
-<link rel="stylesheet" href="<?= e($this->asset('shared/lib/animate/animate.min.css')) ?>"/>
-<link href="<?= e($this->asset('shared/lib/owlcarousel/assets/owl.carousel.min.css')) ?>" rel="stylesheet">
-<?php endif; ?>
 
 
 <!-- Customized Bootstrap Stylesheet -->
