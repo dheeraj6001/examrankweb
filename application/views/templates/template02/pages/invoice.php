@@ -11,7 +11,6 @@
 
 <?php $this->start('content'); ?>
 
-    <script src="<?= e($this->asset('js/module-gate.js', true)) ?>"></script>
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
         .input-group{margin-bottom:16px}
