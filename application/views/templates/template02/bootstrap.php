@@ -48,10 +48,8 @@ if (!function_exists('psofts_tool')) {
 }
 
 $cat = psofts_catalog();
-$seo = require __DIR__ . '/data/seo.php';
 
 return [
-    'brands'            => ['psofts' => $seo['brand']],
     'psofts_tools'      => $cat['TOOLS'],
     'psofts_categories' => $cat['CATEGORIES'],
     'psofts_pro'        => $cat['PRO'],

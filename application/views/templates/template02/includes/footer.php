@@ -5,7 +5,7 @@
       <div class="col-lg-4">
         <a href="<?= BASE_PATH ?>/" class="ps-brand" aria-label="psofts home">
           <span class="ps-brand-badge">P</span>
-          <span class="ps-brand-text">psofts</span>
+          <span class="ps-brand-text"><?= e($er_brand['name']) ?></span>
         </a>
         <p class="ps-footer-about">Online business tools in one account: ID cards, invoices, QR codes, notes, task boards and more, all running right in your browser.</p>
         <a href="<?= BASE_PATH ?>/signup" class="ps-btn ps-btn-primary ps-btn-sm">Create free account</a>
@@ -42,9 +42,9 @@
       <div class="col-6 col-md-3 col-lg-2">
         <h2>Get in touch</h2>
         <ul>
-          <li><a href="mailto:<?= e(jget(jget(($brands ?? null), 'psofts'), 'email')) ?>"><i class="fas fa-envelope me-2" aria-hidden="true"></i><?= e(jget(jget(($brands ?? null), 'psofts'), 'email')) ?></a></li>
-          <li><a href="https://wa.me/<?= e(jget(jget(($brands ?? null), 'psofts'), 'whatsapp')) ?>" target="_blank" rel="noopener"><i class="fab fa-whatsapp me-2" aria-hidden="true"></i>WhatsApp us</a></li>
-          <li><a href="tel:<?= e(str_replace('-', '', (string) jget(jget(($brands ?? null), 'psofts'), 'telephone'))) ?>"><i class="fas fa-phone me-2" aria-hidden="true"></i><?= e(str_replace('-', ' ', (string) jget(jget(($brands ?? null), 'psofts'), 'telephone'))) ?></a></li>
+          <li><a href="mailto:<?= e($er_brand['email']) ?>"><i class="fas fa-envelope me-2" aria-hidden="true"></i><?= e($er_brand['email']) ?></a></li>
+          <li><a href="https://wa.me/<?= e($er_brand['whatsapp']) ?>" target="_blank" rel="noopener"><i class="fab fa-whatsapp me-2" aria-hidden="true"></i>WhatsApp us</a></li>
+          <li><a href="tel:<?= e(str_replace('-', '', (string) $er_brand['telephone'])) ?>"><i class="fas fa-phone me-2" aria-hidden="true"></i><?= e(str_replace('-', ' ', (string) $er_brand['telephone'])) ?></a></li>
         </ul>
       </div>
     </div>

@@ -1,9 +1,9 @@
 <?php defined('APP_ROOT') || exit; ?>
 <?php $macros = []; ?>
-<?php $macros['wa_link'] = function ($wa, $page, $extra = '') use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><?php $where = (($page == 'psofts') ? '' : ((' (I was on your ' . $page) . ' page.)')); ?>https://wa.me/<?= e($wa) ?>?text=<?= e(rawurlencode((string) ((('Hi psofts, I have a question.' . $where) . $extra)))) ?><?php }; ?>
+<?php $macros['wa_link'] = function ($wa, $page, $extra = '') use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><?php $where = (($page == 'psofts') ? '' : ((' (I was on your ' . $page) . ' page.)')); ?>https://wa.me/<?= e($wa) ?>?text=<?= e(rawurlencode((string) ((('Hi psofts, I have a question.' . $where) . $extra)))) ?><?php }; ?>
 
 
-<?php $macros['topbar'] = function () use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><div class="ps-topbar" role="region" aria-label="Announcement">
+<?php $macros['topbar'] = function () use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><div class="ps-topbar" role="region" aria-label="Announcement">
   <div class="container d-flex align-items-center justify-content-center gap-2">
     <span class="ps-topbar-dot" aria-hidden="true"></span>
     <span><strong>One account for every tool</strong><span class="d-none d-sm-inline"> — sign up free, no credit card needed.</span></span>
@@ -12,7 +12,7 @@
 </div><?php }; ?>
 
 
-<?php $macros['enquiry_form'] = function ($prefix, $page, $wa) use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><form class="lead-form" novalidate data-kind="enquiry" data-page-name="<?= e($page) ?>">
+<?php $macros['enquiry_form'] = function ($prefix, $page, $wa) use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><form class="lead-form" novalidate data-kind="enquiry" data-page-name="<?= e($page) ?>">
   <div class="row g-2">
     <div class="col-sm-6">
       <label class="form-label" for="<?= e($prefix) ?>Name">Your name</label>
@@ -66,7 +66,7 @@
 </form><?php }; ?>
 
 
-<?php $macros['section'] = function ($page, $wa) use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><section class="ps-lead py-5" id="talk-to-us" aria-labelledby="psLeadTitle">
+<?php $macros['section'] = function ($page, $wa) use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><section class="ps-lead py-5" id="talk-to-us" aria-labelledby="psLeadTitle">
   <div class="container">
     <div class="ps-lead-card">
       <div class="row g-4 g-lg-5 align-items-center">
@@ -93,7 +93,7 @@
 </section><?php }; ?>
 
 
-<?php $macros['popup'] = function ($page, $wa) use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><div class="modal fade ps-lead-modal" id="demoModal" tabindex="-1" aria-labelledby="psLeadModalTitle" aria-hidden="true">
+<?php $macros['popup'] = function ($page, $wa) use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><div class="modal fade ps-lead-modal" id="demoModal" tabindex="-1" aria-labelledby="psLeadModalTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header border-0 pb-0">

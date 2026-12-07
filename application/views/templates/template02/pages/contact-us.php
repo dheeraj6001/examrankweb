@@ -15,17 +15,17 @@
   <div class="container">
     <div class="row g-4 g-lg-5">
       <div class="col-lg-4">
-        <a class="ps-contact-card" href="https://wa.me/<?= e(jget(jget(($brands ?? null), 'psofts'), 'whatsapp')) ?>" target="_blank" rel="noopener">
+        <a class="ps-contact-card" href="https://wa.me/<?= e($er_brand['whatsapp']) ?>" target="_blank" rel="noopener">
           <span class="ps-card-icon mb-0" style="background:#dcfce7;color:#15803d"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
           <div><h2>WhatsApp</h2><p>Chat with us directly, usually the fastest way.</p></div>
         </a>
-        <a class="ps-contact-card" href="mailto:<?= e(jget(jget(($brands ?? null), 'psofts'), 'email')) ?>">
+        <a class="ps-contact-card" href="mailto:<?= e($er_brand['email']) ?>">
           <span class="ps-card-icon mb-0"><i class="fas fa-envelope" aria-hidden="true"></i></span>
-          <div><h2>Email</h2><p><?= e(jget(jget(($brands ?? null), 'psofts'), 'email')) ?></p></div>
+          <div><h2>Email</h2><p><?= e($er_brand['email']) ?></p></div>
         </a>
-        <a class="ps-contact-card" href="tel:<?= e(str_replace('-', '', (string) jget(jget(($brands ?? null), 'psofts'), 'telephone'))) ?>">
+        <a class="ps-contact-card" href="tel:<?= e(str_replace('-', '', (string) $er_brand['telephone'])) ?>">
           <span class="ps-card-icon mb-0"><i class="fas fa-phone" aria-hidden="true"></i></span>
-          <div><h2>Call</h2><p><?= e(str_replace('-', ' ', (string) jget(jget(($brands ?? null), 'psofts'), 'telephone'))) ?></p></div>
+          <div><h2>Call</h2><p><?= e(str_replace('-', ' ', (string) $er_brand['telephone'])) ?></p></div>
         </a>
         <div class="ps-contact-card">
           <span class="ps-card-icon mb-0"><i class="fas fa-clock" aria-hidden="true"></i></span>

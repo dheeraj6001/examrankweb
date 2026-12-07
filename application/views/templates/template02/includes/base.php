@@ -20,7 +20,7 @@
 
         <?php $lead_page = ((((((($seo ?? null) && jget(($seo ?? null), 'page_name')) && (jget(($seo ?? null), 'page_name') != 'Home')) ? jget(($seo ?? null), 'page_name') : '')) ?: (((isset($post) && ($post ?? null)) ? jget(($post ?? null), 'title') : ''))) ?: 'psofts'); ?>
 
-        <?php $lead_wa = jget(jget(($brands ?? null), 'psofts'), 'whatsapp'); ?>
+        <?php $lead_wa = $er_brand['whatsapp']; ?>
 
 
         <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white" href="#main-content" style="z-index:2000;">Skip to content</a>

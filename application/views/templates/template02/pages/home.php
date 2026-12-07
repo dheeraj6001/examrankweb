@@ -6,7 +6,7 @@
 <?php $this->start('title'); ?>Online Business Tools<?php $this->stop(); ?>
 
 
-<?php $macros['invoice_mock'] = function ($extra_class = '') use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request, $ui) { ?><div class="ps-mock ps-mock-invoice <?= e($extra_class) ?>" aria-hidden="true">
+<?php $macros['invoice_mock'] = function ($extra_class = '') use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request, $ui) { ?><div class="ps-mock ps-mock-invoice <?= e($extra_class) ?>" aria-hidden="true">
   <div class="ps-mock-head"><?php $ui['tool_icon'](psofts_tool('invoice')); ?> Invoice #1042</div>
   <div class="inv">
     <div class="inv-row"><span>Website design</span><span>₹18,000</span></div>
@@ -18,7 +18,7 @@
 </div><?php }; ?>
 
 
-<?php $macros['id_mock'] = function ($extra_class = '') use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request, $ui) { ?><div class="ps-mock ps-mock-id <?= e($extra_class) ?>" aria-hidden="true">
+<?php $macros['id_mock'] = function ($extra_class = '') use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request, $ui) { ?><div class="ps-mock ps-mock-id <?= e($extra_class) ?>" aria-hidden="true">
   <div class="idc-top"><div class="idc-photo"><i class="fas fa-user"></i></div></div>
   <div class="idc-body">
     <div class="idc-name">Priya Sharma</div>
@@ -28,7 +28,7 @@
 </div><?php }; ?>
 
 
-<?php $macros['qr_mock'] = function ($extra_class = '') use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request, $ui) { ?><div class="ps-mock ps-mock-qr <?= e($extra_class) ?>" aria-hidden="true">
+<?php $macros['qr_mock'] = function ($extra_class = '') use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request, $ui) { ?><div class="ps-mock ps-mock-qr <?= e($extra_class) ?>" aria-hidden="true">
   <div class="ps-mock-head"><?php $ui['tool_icon'](psofts_tool('qrcode')); ?> QR Code</div>
   <?php $this->insert('includes/qr_mock', get_defined_vars()); ?>
 

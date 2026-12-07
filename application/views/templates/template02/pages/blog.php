@@ -12,7 +12,7 @@
 <?php $this->stop(); ?>
 
 
-<?php $macros['post_card'] = function ($p, $heading = 'h2') use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><article class="ps-post">
+<?php $macros['post_card'] = function ($p, $heading = 'h2') use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><article class="ps-post">
   <div class="ps-post-cover c<?= e(jget($p, 'cover')) ?>">
     <?php if (jget($p, 'image')): ?><img src="<?= e(jget($p, 'image')) ?>" alt="<?= e(jget($p, 'title')) ?>" loading="lazy" decoding="async"><?php endif; ?>
 

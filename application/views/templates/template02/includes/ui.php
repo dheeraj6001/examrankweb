@@ -1,13 +1,13 @@
 <?php defined('APP_ROOT') || exit; ?>
 <?php $macros = []; ?>
 
-<?php $macros['tool_icon'] = function ($t, $extra = '') use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><span class="ps-tool-icon <?= e($extra) ?>" style="--c: <?= e(jget($t, 'color')) ?>" aria-hidden="true"><i class="fas <?= e(jget($t, 'icon')) ?>"></i></span><?php }; ?>
+<?php $macros['tool_icon'] = function ($t, $extra = '') use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><span class="ps-tool-icon <?= e($extra) ?>" style="--c: <?= e(jget($t, 'color')) ?>" aria-hidden="true"><i class="fas <?= e(jget($t, 'icon')) ?>"></i></span><?php }; ?>
 
 
-<?php $macros['price_badge'] = function ($t) use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><?php if (jget($t, 'free')): ?><span class="ps-badge ps-badge-free">Free</span><?php else: ?><span class="ps-badge ps-badge-price"><?= e(jget($t, 'price')) ?></span><?php endif; ?><?php }; ?>
+<?php $macros['price_badge'] = function ($t) use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><?php if (jget($t, 'free')): ?><span class="ps-badge ps-badge-free">Free</span><?php else: ?><span class="ps-badge ps-badge-price"><?= e(jget($t, 'price')) ?></span><?php endif; ?><?php }; ?>
 
 
-<?php $macros['tool_card'] = function ($t, $heading = 'h3') use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><article class="ps-tool-card" data-category="<?= e(jget($t, 'category')) ?>" data-search="<?= e(mb_strtolower((string) (((((jget($t, 'name') . ' ') . jget($t, 'tagline')) . ' ') . jget($t, 'category_name'))))) ?>">
+<?php $macros['tool_card'] = function ($t, $heading = 'h3') use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><article class="ps-tool-card" data-category="<?= e(jget($t, 'category')) ?>" data-search="<?= e(mb_strtolower((string) (((((jget($t, 'name') . ' ') . jget($t, 'tagline')) . ' ') . jget($t, 'category_name'))))) ?>">
   <div class="ps-tool-card-top">
     <?php $macros['tool_icon']($t); ?>
 
@@ -23,7 +23,7 @@
 </article><?php }; ?>
 
 
-<?php $macros['section_head'] = function ($eyebrow, $title, $sub = '', $id = '') use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><div class="ps-head">
+<?php $macros['section_head'] = function ($eyebrow, $title, $sub = '', $id = '') use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><div class="ps-head">
   <?php if ($eyebrow): ?><div class="ps-eyebrow"><?= e($eyebrow) ?></div><?php endif; ?>
 
   <h2 class="ps-h2"<?php if ($id): ?> id="<?= e($id) ?>"<?php endif; ?>><?= e($title) ?></h2>
@@ -32,7 +32,7 @@
 </div><?php }; ?>
 
 
-<?php $macros['page_hero'] = function ($title, $sub = '', $crumb = '', $eyebrow = '') use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><section class="ps-page-hero">
+<?php $macros['page_hero'] = function ($title, $sub = '', $crumb = '', $eyebrow = '') use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><section class="ps-page-hero">
   <div class="container">
     <?php if ($crumb): ?>
 
@@ -49,7 +49,7 @@
 
 
 
-<?php $macros['tool_header'] = function ($slug) use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><?php $t = psofts_tool($slug); ?>
+<?php $macros['tool_header'] = function ($slug) use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><?php $t = psofts_tool($slug); ?>
 
 <header class="ps-tool-hero" data-tool-slug="<?= e(jget($t, 'slug')) ?>" data-tool-free="<?= e((jget($t, 'free') ? 'true' : 'false')) ?>">
   <div class="container">
@@ -82,7 +82,7 @@
 
 
 
-<?php $macros['related_tools'] = function ($slug) use (&$macros, $brands, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><section class="ps-section-sm ps-soft" aria-labelledby="relatedToolsTitle">
+<?php $macros['related_tools'] = function ($slug) use (&$macros, $er_brand, $psofts_tools, $psofts_categories, $psofts_pro, $request) { ?><section class="ps-section-sm ps-soft" aria-labelledby="relatedToolsTitle">
   <div class="container">
     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
       <div>
