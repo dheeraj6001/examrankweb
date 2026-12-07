@@ -124,7 +124,7 @@ return [
         'live-exams' => [
             'title' => 'Live Online Exams at Scale – Zero Downtime | ExamRankers',
             'keywords' => ['live online exams', 'large scale online exams', 'high concurrency exam platform', 'zero downtime exams', 'mass online exam'],
-            'description' => 'Run live online exams on auto-scaling infrastructure with real-time candidate monitoring, browser lockdown and instant results – built for high-stakes exam days.',
+            'description' => 'Run live online exams on auto-scaling infrastructure with real-time candidate monitoring, browser lockdown and instant results, built for high-stakes exam days.',
             'name' => 'Live Exams',
             'priority' => '0.8',
             'product' => true,
@@ -580,7 +580,7 @@ return [
         'technical-assessment' => [
             'title' => 'Technical & Coding Assessment Platform | ExamRankers',
             'keywords' => ['technical assessment platform', 'coding assessment', 'online coding test', 'developer skill test'],
-            'description' => 'Evaluate technical skills with real-world coding tests in Python, Java, JavaScript, C++ and more – auto-graded, proctored and ready for campus or lateral hiring.',
+            'description' => 'Evaluate technical skills with real-world coding tests in Python, Java, JavaScript, C++ and more: auto-graded, proctored and ready for campus or lateral hiring.',
             'name' => 'Technical Assessment',
             'priority' => '0.7',
             'product' => true,
@@ -702,7 +702,7 @@ return [
         'about' => [
             'title' => 'About ExamRankers – Online Assessment Since 2016',
             'keywords' => ['about ExamRankers', 'online assessment company', 'exam software provider since 2016'],
-            'description' => 'Founded in 2016 to replace paper exams with a smarter, fairer digital alternative. 10 million+ exams delivered for coaching, universities, hiring and government.',
+            'description' => 'Founded in 2016 to replace paper exams with a smarter, fairer digital option. 10 million+ exams delivered for coaching, universities, hiring and government.',
             'name' => 'About Us',
             'priority' => '0.6',
         ],
@@ -759,7 +759,7 @@ return [
             'priority' => '0.3',
         ],
         'privacy-policy' => [
-            'title' => 'Privacy Policy | ExamRankers',
+            'title' => 'Privacy Policy – How We Protect Your Data | ExamRankers',
             'keywords' => ['ExamRankers privacy policy', 'privacy policy'],
             'description' => 'How ExamRankers Technologies Pvt. Ltd. collects, uses, shares and protects personal data on the ExamRankers online exam platform.',
             'name' => 'Privacy Policy',

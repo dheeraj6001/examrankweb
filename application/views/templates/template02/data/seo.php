@@ -67,7 +67,7 @@ return [
             'product' => true,
         ],
         'barcode' => [
-            'title' => 'Barcode Generator – Free EAN-13, UPC & Code 128 Barcodes | trigredge',
+            'title' => 'Barcode Generator – Free EAN-13, UPC & Code 128 | trigredge',
             'keywords' => ['barcode generator', 'EAN-13 barcode', 'UPC barcode', 'Code 128 barcode', 'free barcode maker', 'create barcode online'],
             'description' => 'Make barcodes online: EAN-13, UPC-A, Code 128, Code 39, ITF-14 and more, with check digits added. Bulk mode for label sheets; download PNG or SVG. Free.',
             'name' => 'Barcode Generator',
@@ -109,7 +109,7 @@ return [
         'calendar' => [
             'title' => 'Online Calendar Planner – Events, Tasks & Reminders | trigredge',
             'keywords' => ['online calendar', 'calendar planner', 'event reminders', 'task calendar', 'free online planner', 'schedule planner'],
-            'description' => 'A free online calendar planner: schedule events, to-dos, reminders with alerts and day notes on month, week and agenda views. Saved to your account and synced across devices, exports to .ics.',
+            'description' => 'Free online calendar planner: schedule events, to-dos and reminders with alerts on month, week and agenda views. Synced across devices, exports to .ics.',
             'name' => 'Calendar Planner',
             'priority' => '0.8',
             'product' => true,
@@ -125,7 +125,7 @@ return [
         'csv-reader' => [
             'title' => 'Online CSV Viewer – Open & Read CSV Files | trigredge',
             'keywords' => ['CSV viewer', 'CSV reader online', 'open CSV file', 'view CSV online', 'CSV file viewer', 'read CSV'],
-            'description' => 'Open CSV files online as a clean table: search, sort, hide columns, see column summaries and export to CSV, JSON or Excel. Free, and your file is never uploaded.',
+            'description' => 'Open CSV files online as a clean table: search, sort, hide columns, see summaries and export to CSV, JSON or Excel. Free, and your file is never uploaded.',
             'name' => 'CSV Viewer',
             'priority' => '0.7',
             'product' => true,
@@ -141,15 +141,15 @@ return [
         'image-resize' => [
             'title' => 'Resize Image Online – Exact Pixels, KB Size & Presets | trigredge',
             'keywords' => ['resize image online', 'image resizer', 'resize image in KB', 'resize photo pixels', 'passport photo resize', 'image size changer'],
-            'description' => 'Resize JPG, PNG and WebP images to exact pixels or a percentage, crop to passport and social media sizes, and shrink under a KB limit. Free, runs in your browser.',
+            'description' => 'Resize JPG, PNG and WebP images to exact pixels or a percentage, crop to passport and social sizes, or shrink under a KB limit. Free, in your browser.',
             'name' => 'Image Resizer',
             'priority' => '0.8',
             'product' => true,
         ],
         'omr-sheet' => [
-            'title' => 'OMR Sheet Generator – Free Printable Bubble Answer Sheets | trigredge',
+            'title' => 'OMR Sheet Generator – Free Printable Answer Sheets | trigredge',
             'keywords' => ['OMR sheet generator', 'OMR sheet maker', 'printable OMR sheet', 'bubble answer sheet', 'OMR answer sheet PDF', 'exam OMR sheet'],
-            'description' => 'Create OMR answer sheets online: choose up to 200 questions and 2–6 options, add roll number and booklet code bubbles, then print or download a PDF. Free, no upload.',
+            'description' => 'Create OMR answer sheets online: up to 200 questions, 2–6 options, roll number and booklet code bubbles. Print or download a PDF. Free, no upload.',
             'name' => 'OMR Sheet Generator',
             'priority' => '0.8',
             'product' => true,
@@ -171,9 +171,9 @@ return [
             'product' => true,
         ],
         'pdf-watermark' => [
-            'title' => 'Watermark PDF Online – Add Text or Logo Watermarks Free | trigredge',
+            'title' => 'Watermark PDF Online – Add Text or Logo Free | trigredge',
             'keywords' => ['watermark PDF', 'add watermark to PDF', 'PDF watermark online', 'text watermark PDF', 'logo watermark PDF'],
-            'description' => 'Add a watermark to a PDF: text like CONFIDENTIAL or DRAFT, or your logo, with size, opacity, angle, position and page choice. Free, and your PDF is never uploaded.',
+            'description' => 'Add a text or logo watermark to a PDF, like CONFIDENTIAL or DRAFT, with size, opacity, angle and page choice. Free, and your PDF is never uploaded.',
             'name' => 'Watermark PDF',
             'priority' => '0.8',
             'product' => true,
@@ -197,7 +197,7 @@ return [
         'api-tester' => [
             'title' => 'Online API Tester – Test REST APIs Like Postman | trigredge',
             'keywords' => ['API tester online', 'REST API tester', 'Postman alternative', 'test API online', 'HTTP request tool', 'API client'],
-            'description' => 'Test REST APIs online: send GET, POST, PUT, PATCH and DELETE requests with params, headers, auth and JSON bodies, then inspect the status, timing, headers and formatted response. Free, nothing to install.',
+            'description' => 'Test REST APIs online: send GET, POST, PUT, PATCH and DELETE requests with headers, auth and JSON bodies, then inspect status, timing and response. Free.',
             'name' => 'API Tester',
             'priority' => '0.8',
             'product' => true,
@@ -219,9 +219,9 @@ return [
             'product' => true,
         ],
         'attendance' => [
-            'title' => 'Online Attendance Register – Daily Attendance Sheet & Monthly Report | trigredge',
+            'title' => 'Online Attendance Register & Monthly Report | trigredge',
             'keywords' => ['online attendance register', 'attendance sheet', 'monthly attendance report', 'daily attendance', 'attendance tracker', 'school attendance register'],
-            'description' => 'Mark daily attendance for a class, batch or team: present, absent, late or leave in one tap. Get a monthly attendance sheet with totals and %, then print or export CSV. Free.',
+            'description' => 'Mark daily attendance for a class, batch or team: present, absent, late or leave in one tap. Get a monthly sheet with totals and %, print or export CSV. Free.',
             'name' => 'Attendance Register',
             'priority' => '0.8',
             'product' => true,
@@ -229,7 +229,7 @@ return [
         'question-bank' => [
             'title' => 'Question Bank & Question Paper Generator | trigredge',
             'keywords' => ['question bank', 'question paper generator', 'question paper maker', 'exam question bank', 'create question paper online'],
-            'description' => 'Search thousands of MCQ, numerical and subjective questions by subject, type and language, in English and Hindi, then generate a printable question paper with answer key.',
+            'description' => 'Search thousands of MCQ, numerical and subjective questions by subject, type and language (English, Hindi), then generate a printable paper with answer key.',
             'name' => 'Question Bank',
             'priority' => '0.8',
             'product' => true,
@@ -243,7 +243,7 @@ return [
             'product' => true,
         ],
         'ai-studio' => [
-            'title' => 'AI Content Studio – Turn PDFs & Notes into Online Tests | trigredge',
+            'title' => 'AI Content Studio – Turn PDFs into Online Tests | trigredge',
             'keywords' => ['AI content studio', 'PDF to online test', 'AI quiz generator', 'AI test maker', 'generate questions from PDF', 'AI study tools'],
             'description' => 'Upload PDFs, notes or a topic and let trigredge AI draft questions you review, save to a question bank and publish as auto-graded online tests.',
             'name' => 'AI Content Studio',
