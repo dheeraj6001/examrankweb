@@ -1,185 +1,279 @@
 <?php defined('APP_ROOT') || exit; ?>
 <?php $this->layout('includes/base'); ?>
 
-<?php $this->start('title'); ?>About Us<?php $this->stop(); ?>
+<?php $this->start('title'); ?>Free QR Code Generator<?php $this->stop(); ?>
+
+<?php $this->start('extra_css'); ?>
+<style>
+/* Scoped to .qrg-* so nothing leaks into the navbar, footer or popups. */
+.er-page .qrg-wrap{margin-top:-60px;position:relative;z-index:2}
+.er-page .qrg-panel{background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:0 20px 50px rgba(11,20,55,.12);padding:clamp(20px,3vw,32px)}
+.er-page .qrg-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.er-page .qrg-tab{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:.88rem;font-weight:500;padding:8px 14px;border-radius:999px;cursor:pointer;transition:all .2s}
+.er-page .qrg-tab:hover{border-color:#c7d7fe;color:var(--blue)}
+.er-page .qrg-tab.is-active{background:var(--navy);border-color:var(--navy);color:#fff}
+.er-page .qrg-label{display:block;font-size:.82rem;font-weight:600;color:var(--navy);margin-bottom:6px}
+.er-page .qrg-field{margin-bottom:16px}
+.er-page .qrg-input{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:10px;font-size:.95rem;background:#fff;color:var(--text);transition:border-color .2s,box-shadow .2s}
+.er-page .qrg-input:focus{outline:none;border-color:var(--blue-lt);box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.er-page textarea.qrg-input{min-height:96px;resize:vertical}
+.er-page .qrg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.er-page .qrg-color{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:6px 10px}
+.er-page .qrg-color input{width:34px;height:34px;border:0;padding:0;background:none;cursor:pointer}
+.er-page .qrg-color code{font-size:.85rem;color:var(--muted)}
+.er-page .qrg-preview{background:var(--light);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;height:100%;min-height:340px}
+.er-page .qrg-canvas{background:#fff;border-radius:14px;padding:14px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;min-width:200px;min-height:200px;max-width:100%}
+.er-page .qrg-canvas canvas,.er-page .qrg-canvas img{max-width:100%;height:auto!important;display:block}
+.er-page .qrg-empty{color:var(--muted);font-size:.9rem;text-align:center;max-width:180px}
+.er-page .qrg-empty i{display:block;font-size:2.4rem;color:#c7d7fe;margin-bottom:6px}
+.er-page .qrg-error{color:#e11d48;font-size:.85rem;text-align:center;min-height:1.2em;margin:0}
+.er-page .qrg-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.er-page .qrg-btn{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:.92rem;padding:11px 20px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:background .2s,opacity .2s}
+.er-page .qrg-btn-primary{background:var(--green);color:#fff}
+.er-page .qrg-btn-primary:hover:not(:disabled){background:var(--green-lt)}
+.er-page .qrg-btn-ghost{background:#fff;color:var(--navy);border-color:var(--border)}
+.er-page .qrg-btn-ghost:hover:not(:disabled){border-color:#c7d7fe;color:var(--blue)}
+.er-page .qrg-btn:disabled{opacity:.45;cursor:not-allowed}
+.er-page .qrg-hint{font-size:.78rem;color:var(--muted);margin:6px 0 0}
+@media(max-width:575px){.er-page .qrg-row{grid-template-columns:1fr}}
+</style>
+<?php $this->stop(); ?>
 
 <?php $this->start('content'); ?>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <style>
-       *{margin:0;padding:0;box-sizing:border-box}.section-title{color:#333;margin-bottom:20px;font-size:1.8em;display:flex;align-items:center;gap:10px}.input-group{margin-bottom:25px}label{display:block;margin-bottom:8px;color:#555;font-weight:500;font-size:.9em}input,select{width:100%;padding:12px 15px;border:2px solid #e0e0e0;border-radius:10px;font-size:16px;transition:all 0.3s ease;background:#fff}input:focus,select:focus{outline:none;border-color:#667eea;box-shadow:0 0 0 3px rgb(102 126 234 / .1)}.color-inputs{display:grid;grid-template-columns:1fr 1fr;gap:15px}.color-picker{display:flex;align-items:center;gap:10px}input[type="color"]{width:50px;height:40px;border:none;border-radius:8px;cursor:pointer}button{width:100%;padding:14px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:500;cursor:pointer;transition:transform 0.2s ease,box-shadow 0.2s ease;margin-top:10px}button:hover{transform:translateY(-2px);box-shadow:0 5px 20px rgb(102 126 234 / .4)}button:active{transform:translateY(0)}#qrcode{display:flex;justify-content:center;align-items:center;margin:30px 0;min-height:256px;background:#f8f9fa;border-radius:15px;padding:20px}#qrcode canvas,#qrcode img{border-radius:10px;box-shadow:0 5px 15px rgb(0 0 0 / .1)}.download-btn{background:linear-gradient(135deg,#42e695 0%,#3bb2b8 100%);display:none}.download-btn:hover{box-shadow:0 5px 20px rgb(66 230 149 / .4)}.empty-state{text-align:center;color:#999;font-size:.9em}.description{background:rgb(255 255 255 / .95);border-radius:20px;padding:40px;box-shadow:0 20px 60px rgb(0 0 0 / .3);animation:slideIn 0.6s ease-out}.description p{color:#555;line-height:1.8;margin-bottom:20px}.features{list-style:none;margin-top:20px}.features li{padding:12px 0;color:#555;display:flex;align-items:center;gap:10px}.features li:before{content:"✓";background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}.faq-section{background:rgb(255 255 255 / .95);border-radius:20px;padding:40px;box-shadow:0 20px 60px rgb(0 0 0 / .3);animation:slideIn 0.7s ease-out}.faq-item{margin-bottom:20px;border-bottom:1px solid #e0e0e0;padding-bottom:20px}.faq-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}.faq-question{color:#333;font-weight:500;margin-bottom:10px;font-size:1.1em;display:flex;align-items:center;gap:10px}.faq-question:before{content:"Q:";background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:4px 10px;border-radius:5px;font-size:.9em;flex-shrink:0}.faq-answer{color:#666;line-height:1.7;padding-left:38px}.footer{text-align:center;color:#fff;margin-top:40px;opacity:.9}
-    </style>
-    <div class="container">
-        <div class="header">
-            <h1>🎯 QR Code Generator</h1>
-            <p>Create custom QR codes instantly - Fast, Free & Easy</p>
+<main class="er-page">
+    <section class="erp-hero erp-hero-plain">
+        <div class="container text-center">
+            <span class="erp-kicker"><i class="bi bi-qr-code"></i> Free tool</span>
+            <h1 class="erp-title">Free <span>QR Code Generator</span></h1>
+            <p class="erp-sub">Turn any link, text, Wi-Fi login or contact into a scannable QR code in seconds. No sign-up, no watermark — it runs entirely in your browser.</p>
         </div>
+    </section>
 
-        <div class="content-wrapper row">
+    <section class="qrg-wrap">
+        <div class="container">
+            <div class="qrg-panel">
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="qrg-tabs" role="tablist" aria-label="QR code type">
+                            <button type="button" class="qrg-tab is-active" data-type="url"><i class="bi bi-link-45deg"></i> Link</button>
+                            <button type="button" class="qrg-tab" data-type="text"><i class="bi bi-fonts"></i> Text</button>
+                            <button type="button" class="qrg-tab" data-type="wifi"><i class="bi bi-wifi"></i> Wi-Fi</button>
+                            <button type="button" class="qrg-tab" data-type="email"><i class="bi bi-envelope"></i> Email</button>
+                            <button type="button" class="qrg-tab" data-type="phone"><i class="bi bi-telephone"></i> Phone</button>
+                        </div>
 
-            <div class="col-sm-6">
-                <h2 class="section-title">Generate QR Code</h2>
+                        <div data-pane="url">
+                            <div class="qrg-field"><label class="qrg-label" for="qrg-url">Website link</label>
+                            <input class="qrg-input" id="qrg-url" type="url" placeholder="https://examrankers.com" autocomplete="off"></div>
+                        </div>
+                        <div data-pane="text" hidden>
+                            <div class="qrg-field"><label class="qrg-label" for="qrg-text">Your text</label>
+                            <textarea class="qrg-input" id="qrg-text" placeholder="Type anything to encode"></textarea></div>
+                        </div>
+                        <div data-pane="wifi" hidden>
+                            <div class="qrg-row">
+                                <div class="qrg-field"><label class="qrg-label" for="qrg-ssid">Network name (SSID)</label><input class="qrg-input" id="qrg-ssid" type="text" autocomplete="off"></div>
+                                <div class="qrg-field"><label class="qrg-label" for="qrg-pass">Password</label><input class="qrg-input" id="qrg-pass" type="text" autocomplete="off"></div>
+                            </div>
+                            <div class="qrg-field"><label class="qrg-label" for="qrg-sec">Security</label>
+                            <select class="qrg-input" id="qrg-sec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">None</option></select></div>
+                        </div>
+                        <div data-pane="email" hidden>
+                            <div class="qrg-field"><label class="qrg-label" for="qrg-mail">Email address</label><input class="qrg-input" id="qrg-mail" type="email" autocomplete="off"></div>
+                            <div class="qrg-field"><label class="qrg-label" for="qrg-subj">Subject (optional)</label><input class="qrg-input" id="qrg-subj" type="text" autocomplete="off"></div>
+                        </div>
+                        <div data-pane="phone" hidden>
+                            <div class="qrg-field"><label class="qrg-label" for="qrg-tel">Phone number</label><input class="qrg-input" id="qrg-tel" type="tel" placeholder="+91 98765 43210" autocomplete="off"></div>
+                        </div>
 
-                <div class="input-group">
-                    <label for="text">Text or URL</label>
-                    <input type="text" id="text" placeholder="Enter text or URL to encode">
-                </div>
-
-                <div class="input-group">
-                    <label for="size">QR Code Size</label>
-                    <select id="size">
-                        <option value="128">Small (128x128)</option>
-                        <option value="256" selected>Medium (256x256)</option>
-                        <option value="512">Large (512x512)</option>
-                    </select>
-                </div>
-
-                <div class="input-group">
-                    <label>Colors</label>
-                    <div class="color-inputs">
-                        <div>
-                            <label for="colorDark" style="font-size: 0.85em;">Foreground</label>
-                            <div class="color-picker">
-                                <input type="color" id="colorDark" value="#000000">
-                                <span id="darkValue">#000000</span>
+                        <div class="qrg-row">
+                            <div class="qrg-field">
+                                <label class="qrg-label" for="qrg-size">Size</label>
+                                <select class="qrg-input" id="qrg-size">
+                                    <option value="256">Small — 256 px</option>
+                                    <option value="512" selected>Medium — 512 px</option>
+                                    <option value="1024">Large — 1024 px (print)</option>
+                                </select>
+                            </div>
+                            <div class="qrg-field">
+                                <label class="qrg-label" for="qrg-ec">Error correction</label>
+                                <select class="qrg-input" id="qrg-ec">
+                                    <option value="L">Low (7%)</option>
+                                    <option value="M">Medium (15%)</option>
+                                    <option value="Q">Quartile (25%)</option>
+                                    <option value="H" selected>High (30%)</option>
+                                </select>
                             </div>
                         </div>
-                        <div>
-                            <label for="colorLight" style="font-size: 0.85em;">Background</label>
-                            <div class="color-picker">
-                                <input type="color" id="colorLight" value="#ffffff">
-                                <span id="lightValue">#ffffff</span>
+                        <div class="qrg-row">
+                            <div class="qrg-field"><span class="qrg-label">Foreground</span>
+                                <label class="qrg-color"><input type="color" id="qrg-fg" value="#0b1437"><code id="qrg-fg-v">#0b1437</code></label></div>
+                            <div class="qrg-field"><span class="qrg-label">Background</span>
+                                <label class="qrg-color"><input type="color" id="qrg-bg" value="#ffffff"><code id="qrg-bg-v">#ffffff</code></label></div>
+                        </div>
+                        <p class="qrg-hint">Keep strong contrast between the two colours (dark on light) so every phone can scan it.</p>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="qrg-preview">
+                            <div class="qrg-canvas" id="qrg-canvas" aria-live="polite">
+                                <div class="qrg-empty"><i class="bi bi-qr-code"></i>Your QR code appears here as you type</div>
+                            </div>
+                            <p class="qrg-error" id="qrg-error" role="alert"></p>
+                            <div class="qrg-actions">
+                                <button type="button" class="qrg-btn qrg-btn-primary" id="qrg-dl" disabled><i class="bi bi-download"></i> Download PNG</button>
+                                <button type="button" class="qrg-btn qrg-btn-ghost" id="qrg-copy" disabled><i class="bi bi-clipboard"></i> Copy image</button>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
 
-                <button onclick="generateQR()">Generate QR Code</button>
-
-                <div id="qrcode">
-                    <div class="empty-state">Your QR code will appear here</div>
+    <section class="erp-section">
+        <div class="container">
+            <div class="erp-head">
+                <span class="erp-eyebrow">Why use it</span>
+                <h2>Simple, private and print-ready</h2>
+                <p>Everything a good QR code generator should do, with nothing in the way.</p>
+            </div>
+            <?php $perks = [['bi-lightning-charge', 'amber', 'Instant', 'The code updates live as you type — no generate button, no waiting.'], ['bi-shield-lock', 'green', 'Private', 'Generated in your browser. What you enter is never uploaded or stored.'], ['bi-palette', 'violet', 'Customisable', 'Pick colours, size and error correction to fit your poster, paper or screen.'], ['bi-infinity', 'blue', 'Never expires', 'Codes are static, so they work forever — no subscription, no scan limits.']]; ?>
+            <div class="row g-4">
+                <?php foreach ($perks as [$icon, $color, $title, $text]): ?>
+                <div class="col-md-6 col-lg-3">
+                    <div class="erp-card erp-card-static">
+                        <span class="erp-icon erp-c-<?= e($color) ?>"><i class="bi <?= e($icon) ?>"></i></span>
+                        <h3><?= e($title) ?></h3>
+                        <p class="mb-0"><?= e($text) ?></p>
+                    </div>
                 </div>
-
-                <button class="download-btn" id="downloadBtn" onclick="downloadQR()">Download QR Code</button>
-            </div>
-
-            <div class="description col-sm-6">
-                <h2 class="section-title">📖 About QR Codes</h2>
-                <p>A QR code (Quick Response code) is a two-dimensional barcode that can store various types of information including URLs, text, contact information, and more. Originally developed in Japan for tracking automotive parts, QR codes have become ubiquitous in marketing, payments, and information sharing.</p>
-                
-                <p>Our free QR code generator allows you to create custom QR codes in seconds. Whether you need a QR code for your website, business card, menu, or any other purpose, our tool makes it simple and quick.</p>
-
-                <h3 style="color: #333; margin: 25px 0 15px 0; font-size: 1.3em;">✨ Features</h3>
-                <ul class="features">
-                    <li>Instant QR code generation</li>
-                    <li>Customizable colors and sizes</li>
-                    <li>High-quality PNG download</li>
-                    <li>No registration required</li>
-                    <li>100% free to use</li>
-                    <li>Works on all devices</li>
-                </ul>
+                <?php endforeach; ?>
             </div>
         </div>
+    </section>
 
-        <div class="faq-section">
-            <h2 class="section-title">❓ Frequently Asked Questions</h2>
-            
-            <div class="faq-item">
-                <div class="faq-question">What can I encode in a QR code?</div>
-                <div class="faq-answer">You can encode URLs, text, phone numbers, email addresses, WiFi credentials, contact information, and more. Simply enter the information in the text field and generate your code.</div>
+    <?php $faqs = ((!empty($seo) && !empty($seo['faq'])) ? $seo['faq'] : []); ?>
+    <?php if (!empty($faqs)): ?>
+    <section class="erp-section erp-section-alt" id="faq">
+        <div class="container" style="max-width:860px;">
+            <div class="erp-head">
+                <span class="erp-eyebrow">FAQ</span>
+                <h2>Frequently asked questions</h2>
             </div>
+            <?php $list1 = $faqs; foreach ($list1 as $i1 => [$question, $answer]): $loop1 = $this->loop($i1, $list1); ?>
+            <details class="erp-faq"<?php if (!empty($loop1['first'])): ?> open<?php endif; ?>>
+                <summary><?= e($question) ?></summary>
+                <div class="erp-faq-body"><?= e($answer) ?></div>
+            </details>
+            <?php endforeach; ?>
+        </div>
+    </section>
+    <?php endif; ?>
 
-            <div class="faq-item">
-                <div class="faq-question">Are the QR codes permanent?</div>
-                <div class="faq-answer">Yes, the QR codes generated are static and permanent. Once created, they will always contain the same information and will work indefinitely without requiring any server or subscription.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">Can I customize the colors?</div>
-                <div class="faq-answer">Absolutely! You can customize both the foreground (dark) and background (light) colors of your QR code. However, ensure there's enough contrast between the colors for reliable scanning.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">What size should I choose?</div>
-                <div class="faq-answer">Choose based on your use case: Small (128x128) for digital use with limited space, Medium (256x256) for general purposes, and Large (512x512) for printing or high-quality displays.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">How do I scan a QR code?</div>
-                <div class="faq-answer">Most modern smartphones can scan QR codes directly using the camera app. Simply point your camera at the QR code and tap the notification that appears. Alternatively, use a dedicated QR code scanner app.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">Is my data stored anywhere?</div>
-                <div class="faq-answer">No, all QR code generation happens in your browser. Your data is never sent to any server, ensuring complete privacy and security.</div>
+    <section class="erp-section">
+        <div class="container">
+            <div class="erp-closing">
+                <h2>Need QR codes for exams and certificates?</h2>
+                <p>ExamRankers puts a QR code on every question and verifies certificates with a scan — built in, no extra tools.</p>
+                <div class="erp-actions">
+                    <a href="<?= BASE_PATH ?>/question-qr-codes" class="erp-btn erp-btn-primary">Question QR codes <i class="bi bi-arrow-right"></i></a>
+                </div>
             </div>
         </div>
+    </section>
+</main>
+<?php $this->stop(); ?>
 
-        <div class="footer">
-            <p>Made with ❤️ | Free QR Code Generator | © 2024</p>
-        </div>
-    </div>
+<?php $this->start('scripts'); ?>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var type = 'url', timer = null;
+    var box = $('qrg-canvas'), err = $('qrg-error'), dl = $('qrg-dl'), cp = $('qrg-copy');
+    var EMPTY = box.innerHTML;
 
-    <script>
-        let qrcode = null;
+    function esc(s) { return String(s).replace(/([\;,":])/g, '\\$1'); }
 
-        document.getElementById('colorDark').addEventListener('input', (e) => {
-            document.getElementById('darkValue').textContent = e.target.value;
-        });
+    function payload() {
+        switch (type) {
+            case 'url':   return $('qrg-url').value.trim();
+            case 'text':  return $('qrg-text').value.trim();
+            case 'phone': var t = $('qrg-tel').value.replace(/[^\d+]/g, ''); return t ? 'tel:' + t : '';
+            case 'email':
+                var m = $('qrg-mail').value.trim(); if (!m) return '';
+                var s = $('qrg-subj').value.trim();
+                return 'mailto:' + m + (s ? '?subject=' + encodeURIComponent(s) : '');
+            case 'wifi':
+                var n = $('qrg-ssid').value; if (!n) return '';
+                var sec = $('qrg-sec').value;
+                return 'WIFI:T:' + sec + ';S:' + esc(n) + ';' + (sec === 'nopass' ? '' : 'P:' + esc($('qrg-pass').value) + ';') + ';';
+        }
+        return '';
+    }
 
-        document.getElementById('colorLight').addEventListener('input', (e) => {
-            document.getElementById('lightValue').textContent = e.target.value;
-        });
+    function reset(msg) {
+        box.innerHTML = EMPTY; err.textContent = msg || '';
+        dl.disabled = cp.disabled = true;
+    }
 
-        function generateQR() {
-            const text = document.getElementById('text').value;
-            const size = parseInt(document.getElementById('size').value);
-            const colorDark = document.getElementById('colorDark').value;
-            const colorLight = document.getElementById('colorLight').value;
-
-            if (!text.trim()) {
-                alert('Please enter text or URL');
-                return;
-            }
-
-            const qrcodeDiv = document.getElementById('qrcode');
-            qrcodeDiv.innerHTML = '';
-
-            qrcode = new QRCode(qrcodeDiv, {
-                text: text,
-                width: size,
-                height: size,
-                colorDark: colorDark,
-                colorLight: colorLight,
-                correctLevel: QRCode.CorrectLevel.H
+    function render() {
+        var data = payload();
+        if (!data) return reset();
+        var size = parseInt($('qrg-size').value, 10);
+        box.innerHTML = ''; err.textContent = '';
+        try {
+            new QRCode(box, {
+                text: data, width: size, height: size,
+                colorDark: $('qrg-fg').value, colorLight: $('qrg-bg').value,
+                correctLevel: QRCode.CorrectLevel[$('qrg-ec').value]
             });
-
-            document.getElementById('downloadBtn').style.display = 'block';
+            dl.disabled = cp.disabled = false;
+        } catch (e) {
+            reset('Too much content for this error-correction level. Shorten it or choose a lower level.');
         }
+    }
 
-        function downloadQR() {
-            const canvas = document.querySelector('#qrcode canvas');
-            const img = document.querySelector('#qrcode img');
-            
-            let dataURL;
-            if (canvas) {
-                dataURL = canvas.toDataURL('image/png');
-            } else if (img) {
-                dataURL = img.src;
-            } else {
-                alert('Please generate a QR code first');
-                return;
-            }
+    function queue() { clearTimeout(timer); timer = setTimeout(render, 150); }
 
-            const link = document.createElement('a');
-            link.download = 'qrcode.png';
-            link.href = dataURL;
-            link.click();
-        }
+    function dataUrl() {
+        var c = box.querySelector('canvas');
+        return c ? c.toDataURL('image/png') : null;
+    }
 
-        document.getElementById('text').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                generateQR();
-            }
+    document.querySelectorAll('.qrg-tab').forEach(function (b) {
+        b.addEventListener('click', function () {
+            type = b.dataset.type;
+            document.querySelectorAll('.qrg-tab').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+            document.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.dataset.pane !== type; });
+            render();
         });
-    </script>
+    });
+
+    document.querySelectorAll('.qrg-input, #qrg-fg, #qrg-bg').forEach(function (el) {
+        el.addEventListener('input', queue);
+        el.addEventListener('change', queue);
+    });
+    $('qrg-fg').addEventListener('input', function (e) { $('qrg-fg-v').textContent = e.target.value; });
+    $('qrg-bg').addEventListener('input', function (e) { $('qrg-bg-v').textContent = e.target.value; });
+
+    dl.addEventListener('click', function () {
+        var u = dataUrl(); if (!u) return;
+        var a = document.createElement('a');
+        a.download = 'examrankers-qrcode.png'; a.href = u; a.click();
+    });
+
+    cp.addEventListener('click', function () {
+        var c = box.querySelector('canvas');
+        if (!c || !navigator.clipboard || !window.ClipboardItem) { err.textContent = 'Copying is not supported here — use Download instead.'; return; }
+        c.toBlob(function (blob) {
+            navigator.clipboard.write([new ClipboardItem({'image/png': blob})]).then(function () {
+                cp.innerHTML = '<i class="bi bi-check2"></i> Copied';
+                setTimeout(function () { cp.innerHTML = '<i class="bi bi-clipboard"></i> Copy image'; }, 1800);
+            }, function () { err.textContent = 'Copy was blocked by the browser — use Download instead.'; });
+        });
+    });
+})();
+</script>
 <?php $this->stop(); ?>

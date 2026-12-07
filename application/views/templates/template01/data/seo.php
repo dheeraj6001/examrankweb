@@ -757,6 +757,14 @@ return [
             'description' => 'Create custom QR codes for links, text and contact details in seconds with this free online QR code generator – no sign-up needed.',
             'name' => 'QR Code Generator',
             'priority' => '0.3',
+            'faq' => [
+                ['What can I put in a QR code?', 'Links, plain text, Wi-Fi logins, email addresses and phone numbers. Pick the type above, fill in the details and the code updates as you type.'],
+                ['Are the QR codes permanent?', 'Yes. They are static, so the information is stored in the code itself and works forever — no server, subscription or scan limit.'],
+                ['Is my data stored anywhere?', 'No. The code is generated in your browser and nothing you enter is sent to a server.'],
+                ['Which size and error-correction level should I choose?', 'Use 512 px for most screens and 1024 px for print. High error correction keeps the code scannable even if it is slightly damaged or printed small.'],
+                ['Can I change the colours?', 'Yes. Keep a dark foreground on a light background with strong contrast so every phone camera can read it.'],
+                ['How do I scan a QR code?', 'Open your phone camera, point it at the code and tap the link that appears. Most phones need no extra app.'],
+            ],
         ],
         'privacy-policy' => [
             'title' => 'Privacy Policy – How We Protect Your Data | ExamRankers',
