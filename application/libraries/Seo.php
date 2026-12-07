@@ -63,6 +63,7 @@ class Seo
         return [
             'title' => $page['title'],
             'description' => $page['description'],
+            'keywords' => $page['keywords'] ?? [],
             'canonical' => $origin . self::path($slug),
             'site_name' => $brand['name'],
             'image' => $origin . $brand['og_image'],

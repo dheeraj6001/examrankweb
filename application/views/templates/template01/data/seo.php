@@ -27,6 +27,7 @@ return [
     'pages' => [
         'home' => [
             'title' => 'Online Exam Software with AI Proctoring | ExamRankers',
+            'keywords' => ['online exam software', 'AI proctoring', 'online examination system', 'CBT software', 'online test platform', 'ExamRankers'],
             'description' => 'Run secure online exams with AI proctoring, auto-marking, question banks and instant rank lists. Free 30-day trial, set up in under 30 minutes.',
             'name' => 'Home',
             'priority' => '1.0',
@@ -35,6 +36,7 @@ return [
         ],
         'online-exam-software' => [
             'title' => 'Online Exam Software & CBT Platform | ExamRankers',
+            'keywords' => ['online exam software', 'CBT platform', 'computer based test software', 'online examination system', 'exam software India'],
             'description' => 'Online exam software with a question bank, question import from PDF, Word and Excel, exams in English and Hindi, automatic marking, ranks and certificates.',
             'name' => 'Online Exam Software',
             'priority' => '0.9',
@@ -97,6 +99,7 @@ return [
         ],
         'online-test-panel' => [
             'title' => 'Online Test Panel – Create, Run & Grade Exams | ExamRankers',
+            'keywords' => ['online test panel', 'create online exam', 'online exam grading', 'test series platform', 'exam panel'],
             'description' => 'One online test panel to build question banks, schedule tests and publish results the moment candidates submit. MCQ, numerical and subjective questions.',
             'name' => 'Online Test Panel',
             'priority' => '0.9',
@@ -104,6 +107,7 @@ return [
         ],
         'ai-proctoring' => [
             'title' => 'AI Proctoring Software for Online Exams | ExamRankers',
+            'keywords' => ['AI proctoring software', 'online exam proctoring', 'remote proctoring', 'cheating prevention online exams', 'webcam proctoring'],
             'description' => 'AI proctoring that monitors 8 signals in real time – face, voice, tab switches and more – and flags genuine malpractice without penalising honest candidates.',
             'name' => 'AI Proctoring',
             'priority' => '0.9',
@@ -111,6 +115,7 @@ return [
         ],
         'question-bank' => [
             'title' => 'Question Bank Software – Reuse & Randomise | ExamRankers',
+            'keywords' => ['question bank software', 'randomise questions', 'question bank management', 'exam question pool', 'reusable questions'],
             'description' => 'Build, tag and reuse a question bank across unlimited exams. Every question type, bulk import from Word and Excel, and smart randomisation per candidate.',
             'name' => 'Question Bank',
             'priority' => '0.8',
@@ -118,6 +123,7 @@ return [
         ],
         'live-exams' => [
             'title' => 'Live Online Exams at Scale – Zero Downtime | ExamRankers',
+            'keywords' => ['live online exams', 'large scale online exams', 'high concurrency exam platform', 'zero downtime exams', 'mass online exam'],
             'description' => 'Run live online exams on auto-scaling infrastructure with real-time candidate monitoring, browser lockdown and instant results – built for high-stakes exam days.',
             'name' => 'Live Exams',
             'priority' => '0.8',
@@ -125,6 +131,7 @@ return [
         ],
         'analytics' => [
             'title' => 'Exam Analytics & Instant Rank Lists | ExamRankers',
+            'keywords' => ['exam analytics', 'instant rank list', 'online exam results', 'test performance analytics', 'rank list generator'],
             'description' => 'Instant rank lists, topic-wise heatmaps, cohort trends and one-click exports. Turn every online exam into actionable insight for students and teachers.',
             'name' => 'Analytics',
             'priority' => '0.8',
@@ -132,6 +139,7 @@ return [
         ],
         'certificates' => [
             'title' => 'QR-Verified Digital Certificates for Exams | ExamRankers',
+            'keywords' => ['digital certificates', 'QR verified certificates', 'exam certificates', 'online certificate generator'],
             'description' => 'Auto-generate branded, tamper-proof digital certificates with QR verification the moment results are published – shareable on LinkedIn, verified in seconds.',
             'name' => 'Certificates',
             'priority' => '0.7',
@@ -139,6 +147,7 @@ return [
         ],
         'psychometric' => [
             'title' => 'Psychometric Tests for Hiring & Development | ExamRankers',
+            'keywords' => ['psychometric tests', 'psychometric assessment', 'hiring psychometric test', 'personality assessment online'],
             'description' => 'Scientifically validated personality, cognitive and behavioural assessments that predict job performance, with reports that tell you what to do next.',
             'name' => 'Psychometric Tests',
             'priority' => '0.8',
@@ -146,6 +155,7 @@ return [
         ],
         'aptitude-tests' => [
             'title' => 'Online Aptitude Tests for Recruitment | ExamRankers',
+            'keywords' => ['online aptitude test', 'aptitude test for recruitment', 'pre-employment aptitude test', 'aptitude assessment'],
             'description' => 'Pre-built numerical, logical, verbal and abstract reasoning aptitude tests to measure candidates\' core abilities and shortlist the right people faster.',
             'name' => 'Aptitude Tests',
             'priority' => '0.7',
@@ -153,6 +163,7 @@ return [
         ],
         'skill-based-assessments' => [
             'title' => 'Skill-Based Assessments – Test Real Skills | ExamRankers',
+            'keywords' => ['skill based assessment', 'skills test online', 'skill assessment platform', 'test real skills'],
             'description' => 'Build skill-based assessments with a section for every skill. Automatic marking, skill-wise scores, ranks and QR-verified certificates for hiring and training.',
             'name' => 'Skill-Based Assessments',
             'priority' => '0.8',
@@ -296,6 +307,7 @@ return [
         ],
         'remote-work-assessment' => [
             'title' => 'Remote Work Assessment – Hire From Anywhere | ExamRankers',
+            'keywords' => ['remote work assessment', 'remote hiring assessment', 'hire remote employees', 'online candidate assessment'],
             'description' => 'Assess remote candidates and distributed teams online. Share one link, test job and remote-work skills in a browser, and get automatic scores and ranks.',
             'name' => 'Remote Work Assessment',
             'priority' => '0.8',
@@ -431,6 +443,7 @@ return [
         ],
         'talent-assessment-platform' => [
             'title' => 'Talent Assessment Platform for Hiring & L&D | ExamRankers',
+            'keywords' => ['talent assessment platform', 'talent assessment software', 'hiring assessment', 'L&D assessment'],
             'description' => 'One talent assessment platform to screen applicants, measure training and certify skills. Your own question bank, automatic marking, ranks and branded tests.',
             'name' => 'Talent Assessment Platform',
             'priority' => '0.8',
@@ -566,6 +579,7 @@ return [
         ],
         'technical-assessment' => [
             'title' => 'Technical & Coding Assessment Platform | ExamRankers',
+            'keywords' => ['technical assessment platform', 'coding assessment', 'online coding test', 'developer skill test'],
             'description' => 'Evaluate technical skills with real-world coding tests in Python, Java, JavaScript, C++ and more – auto-graded, proctored and ready for campus or lateral hiring.',
             'name' => 'Technical Assessment',
             'priority' => '0.7',
@@ -573,6 +587,7 @@ return [
         ],
         'recruitment-assessment' => [
             'title' => 'Recruitment Assessment Software for Hiring | ExamRankers',
+            'keywords' => ['recruitment assessment software', 'candidate screening test', 'hiring test platform', 'online recruitment test'],
             'description' => 'Screen candidates with proctored recruitment assessments – aptitude, technical and psychometric tests – and make better hiring decisions with less effort.',
             'name' => 'Recruitment Assessment',
             'priority' => '0.7',
@@ -580,30 +595,35 @@ return [
         ],
         'employee-training' => [
             'title' => 'Employee Training & Assessment Platform | ExamRankers',
+            'keywords' => ['employee training platform', 'employee assessment', 'corporate training software', 'training and assessment'],
             'description' => 'Design tailored employee training programmes, assess learning with online tests and track progress – technical, soft-skill, leadership and compliance training.',
             'name' => 'Employee Training',
             'priority' => '0.6',
         ],
         'lms-software' => [
             'title' => 'Customisable LMS Software with Assessments | ExamRankers',
+            'keywords' => ['LMS software', 'learning management system', 'custom LMS', 'LMS with assessments'],
             'description' => 'Flexible LMS with custom learning paths, multi-tenant reports, custom branding and built-in online assessments to track every learner\'s progress.',
             'name' => 'LMS Software',
             'priority' => '0.6',
         ],
         'teaching-app' => [
             'title' => 'Teaching App for Classes, Lessons & Tests | ExamRankers',
+            'keywords' => ['teaching app', 'online classes app', 'coaching app', 'lessons and tests app'],
             'description' => 'An all-in-one teaching app to manage classes, share resources, run assignments and online tests, and track student progress from a single dashboard.',
             'name' => 'Teaching App',
             'priority' => '0.6',
         ],
         'online-learning' => [
             'title' => 'Online Learning Platform with Live Classes | ExamRankers',
+            'keywords' => ['online learning platform', 'live classes platform', 'e-learning software', 'virtual classroom'],
             'description' => 'Online learning with student management, live classes, study materials and AI-proctored assessments – learning that works anytime, anywhere.',
             'name' => 'Online Learning',
             'priority' => '0.6',
         ],
         'features' => [
             'title' => 'Sell Online Test Series with Payments | ExamRankers',
+            'keywords' => ['sell online test series', 'test series with payments', 'online test series platform', 'coaching test series software'],
             'description' => 'Create your own online exam store: package tests into test series, set prices and get paid instantly while candidates start their test right away.',
             'name' => 'Test Series Store',
             'priority' => '0.6',
@@ -644,6 +664,7 @@ return [
         ],
         'services' => [
             'title' => 'Online Exam Platform Features | ExamRankers',
+            'keywords' => ['online exam platform features', 'exam platform', 'online exam services', 'assessment features'],
             'description' => 'Every feature to create, conduct and analyse exams at scale: 10+ question types, AI question generation, multi-layer proctoring and instant reports.',
             'name' => 'Features',
             'priority' => '0.8',
@@ -651,18 +672,21 @@ return [
         ],
         'products' => [
             'title' => 'Assessment Products – Exams, Hiring & Training | ExamRankers',
+            'keywords' => ['assessment products', 'online exams', 'hiring assessments', 'employee training tests'],
             'description' => 'Online exams, recruitment assessments, psychometric tests, training and more – every ExamRankers product runs on one proven online test panel engine.',
             'name' => 'Products',
             'priority' => '0.7',
         ],
         'test-library' => [
             'title' => 'Test Library – Ready-made Skill Assessments | ExamRankers',
+            'keywords' => ['test library', 'ready-made assessments', 'skill test library', 'online assessment tests'],
             'description' => 'Browse a library of ready-made tests and skill assessments to measure knowledge, aptitude and job skills – use as-is or customise for your needs.',
             'name' => 'Test Library',
             'priority' => '0.5',
         ],
         'pricing' => [
             'title' => 'Pricing – Online Exam Software Plans | ExamRankers',
+            'keywords' => ['online exam software pricing', 'exam software plans', 'ExamRankers pricing', 'online test platform cost'],
             'description' => 'Simple plans for every organisation. Start free for 30 days with no credit card, then upgrade or cancel anytime. Compare every feature by plan.',
             'name' => 'Pricing',
             'priority' => '0.9',
@@ -670,18 +694,21 @@ return [
         ],
         'case-studies' => [
             'title' => 'Customer Success Stories & Case Studies | ExamRankers',
+            'keywords' => ['ExamRankers case studies', 'customer success stories', 'online exam case study'],
             'description' => 'See how 3,500+ institutions run faster, fairer online exams with ExamRankers – including 50,000 simultaneous JEE mock tests with zero downtime.',
             'name' => 'Case Studies',
             'priority' => '0.7',
         ],
         'about' => [
             'title' => 'About ExamRankers – Online Assessment Since 2016',
+            'keywords' => ['about ExamRankers', 'online assessment company', 'exam software provider since 2016'],
             'description' => 'Founded in 2016 to replace paper exams with a smarter, fairer digital alternative. 10 million+ exams delivered for coaching, universities, hiring and government.',
             'name' => 'About Us',
             'priority' => '0.6',
         ],
         'contact' => [
             'title' => 'Contact Us & Book a Free Demo | ExamRankers',
+            'keywords' => ['contact ExamRankers', 'book a free demo', 'online exam software demo', 'ExamRankers support'],
             'description' => 'Request a free 20-minute demo of ExamRankers online exam software. Our team replies within 30 minutes during business hours.',
             'name' => 'Contact',
             'priority' => '0.8',
@@ -689,18 +716,21 @@ return [
         ],
         'faqs' => [
             'title' => 'FAQs – Online Exams, Pricing & Support | ExamRankers',
+            'keywords' => ['online exam FAQ', 'exam software questions', 'ExamRankers FAQ', 'online exam pricing FAQ'],
             'description' => 'Answers to common questions about running online exams on ExamRankers – general questions, pricing and billing, and technical support.',
             'name' => 'FAQs',
             'priority' => '0.5',
         ],
         'help' => [
             'title' => 'Help Centre – Guides for Running Online Exams | ExamRankers',
+            'keywords' => ['ExamRankers help centre', 'online exam guides', 'exam software help', 'how to run online exams'],
             'description' => 'Step-by-step help for creating exams, inviting candidates, setting up your question bank and importing questions from Excel or Word.',
             'name' => 'Help Centre',
             'priority' => '0.5',
         ],
         'blog' => [
             'title' => 'Blog – Tips for Running Better Online Exams | ExamRankers',
+            'keywords' => ['online exam blog', 'exam tips', 'online assessment guides', 'ExamRankers blog'],
             'description' => 'Practical notes on running better online exams and test series for coaching institutes, trainers and hiring teams, from the ExamRankers team.',
             'name' => 'Blog',
             'priority' => '0.6',
@@ -708,12 +738,14 @@ return [
         ],
         'gallery' => [
             'title' => 'Screenshots of the Online Exam Panel | ExamRankers',
+            'keywords' => ['online exam panel screenshots', 'exam software screenshots', 'ExamRankers gallery'],
             'description' => 'A quick visual tour of the ExamRankers panel – the tools you use to build, secure and grade online exams.',
             'name' => 'Gallery',
             'priority' => '0.4',
         ],
         'question-qr-codes' => [
             'title' => 'QR Codes for Every Question in Your Question Bank | ExamRankers',
+            'keywords' => ['question QR codes', 'QR code for questions', 'question bank QR', 'QR code exam questions'],
             'description' => 'Give every question its own QR code. Print it on papers and answer keys, then scan to open the question instantly in your ExamRankers panel.',
             'name' => 'Question QR Codes',
             'priority' => '0.6',
@@ -721,12 +753,14 @@ return [
         ],
         'qrcode' => [
             'title' => 'Free QR Code Generator | ExamRankers',
+            'keywords' => ['free QR code generator', 'QR code maker', 'create QR code online', 'QR code generator'],
             'description' => 'Create custom QR codes for links, text and contact details in seconds with this free online QR code generator – no sign-up needed.',
             'name' => 'QR Code Generator',
             'priority' => '0.3',
         ],
         'privacy-policy' => [
             'title' => 'Privacy Policy | ExamRankers',
+            'keywords' => ['ExamRankers privacy policy', 'privacy policy'],
             'description' => 'How ExamRankers Technologies Pvt. Ltd. collects, uses, shares and protects personal data on the ExamRankers online exam platform.',
             'name' => 'Privacy Policy',
             'priority' => '0.2',
@@ -734,6 +768,7 @@ return [
         ],
         'terms' => [
             'title' => 'Terms of Service | ExamRankers',
+            'keywords' => ['ExamRankers terms of service', 'terms and conditions'],
             'description' => 'The terms that govern use of the ExamRankers online exam platform – account registration, acceptable use, customer content and more.',
             'name' => 'Terms of Service',
             'priority' => '0.2',
