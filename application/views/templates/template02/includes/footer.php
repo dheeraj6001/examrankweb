@@ -3,7 +3,7 @@
   <div class="container">
     <div class="row g-4 g-lg-5">
       <div class="col-lg-4">
-        <a href="<?= BASE_PATH ?>/" class="ps-brand" aria-label="psofts home">
+        <a href="<?= BASE_PATH ?>/" class="ps-brand" aria-label="<?= e($er_brand['name']) ?> home">
           <span class="ps-brand-badge">P</span>
           <span class="ps-brand-text"><?= e($er_brand['name']) ?></span>
         </a>
@@ -50,7 +50,7 @@
     </div>
 
     <div class="ps-footer-bottom">
-      <span>&copy; <span id="footerYear">2026</span> psofts. All rights reserved.</span>
+      <span>&copy; <span id="footerYear">2026</span> <?= e($er_brand['name']) ?>. All rights reserved.</span>
       <span>Made in India <span aria-hidden="true">🇮🇳</span></span>
     </div>
   </div>
