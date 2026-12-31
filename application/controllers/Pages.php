@@ -73,9 +73,8 @@ class Pages extends MY_Controller {
 			return $this->not_found();
 		}
 		$this->render_template('blog_post', array(
-			'post'    => $post,
-			'related' => Blog::related($post),
-			'seo'     => Seo::blogPost($post),
+			'post' => $post,
+			'seo'  => Seo::blogPost($post),
 		));
 	}
 

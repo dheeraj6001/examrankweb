@@ -4,6 +4,7 @@
 <?php $this->start('title'); ?><?= e(jget(($post ?? null), 'title')) ?><?php $this->stop(); ?>
 
 <?php $this->start('content'); ?>
+<?php $related = Blog::related($post); ?>
 
 <?php $share_url = (($seo ?? null) ? jget(($seo ?? null), 'canonical') : ''); ?>
 

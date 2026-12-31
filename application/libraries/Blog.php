@@ -125,29 +125,6 @@ class Blog
         ]);
     }
 
-    /**
-     * Gives every <h2> an id so a contents list can link to it.
-     * @return array{0: string, 1: array<string, string>} the HTML, and id => heading text
-     */
-    public static function contents(string $html): array
-    {
-        $toc = [];
-        $html = preg_replace_callback('#<h2\b([^>]*)>(.*?)</h2>#is', function ($m) use (&$toc) {
-            $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($m[2]), ENT_QUOTES, 'UTF-8')));
-            if ($text === '') {
-                return $m[0];
-            }
-            $base = trim(preg_replace('/[^\p{L}\p{M}\p{N}]+/u', '-', mb_strtolower($text)), '-') ?: 'section';
-            for ($id = $base, $n = 2; isset($toc[$id]); $n++) {
-                $id = "$base-$n";
-            }
-            $toc[$id] = $text;
-            $attrs = preg_replace('#\sid\s*=\s*("[^"]*"|\'[^\']*\'|\S+)#i', '', $m[1]);
-            return '<h2 id="' . e($id) . '"' . $attrs . '>' . $m[2] . '</h2>';
-        }, $html) ?? $html;
-        return [$html, $toc];
-    }
-
     private static function date($value): ?DateTimeImmutable
     {
         if (is_array($value)) {
