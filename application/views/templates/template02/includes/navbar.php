@@ -38,7 +38,7 @@
           </div>
         </li>
         <li class="nav-item"><a href="<?= BASE_PATH ?>/pricing" class="nav-link <?= e((($current_path == '/pricing') ? 'active' : '')) ?>">Pricing</a></li>
-        <li class="nav-item"><a href="<?= BASE_PATH ?>/blog" class="nav-link <?= e((str_starts_with((string) $current_path, '/blog') ? 'active' : '')) ?>">Blog</a></li>
+        <?php if (Blog::enabled()): ?><li class="nav-item"><a href="<?= BASE_PATH ?>/blog" class="nav-link <?= e((str_starts_with((string) $current_path, '/blog') ? 'active' : '')) ?>">Blog</a></li><?php endif; ?>
         <li class="nav-item"><a href="<?= BASE_PATH ?>/about" class="nav-link <?= e((($current_path == '/about') ? 'active' : '')) ?>">About</a></li>
         <li class="nav-item"><a href="<?= BASE_PATH ?>/contact-us" class="nav-link <?= e((($current_path == '/contact-us') ? 'active' : '')) ?>">Contact</a></li>
       </ul>

@@ -4,7 +4,7 @@ declare(strict_types=1);
 defined('BASEPATH') or exit('No direct script access allowed');
 
 if (! function_exists('form_open')) {
-    function form_open(string $action = '', array|string $attributes = ''): string
+    function form_open(string $action = '', $attributes = ''): string
     {
         $attrs = is_array($attributes) ? $attributes : [];
         $attrs += ['method' => 'post'];

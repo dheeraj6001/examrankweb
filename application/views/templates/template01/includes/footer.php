@@ -80,7 +80,7 @@
               <li class="mb-2"><a href="<?= BASE_PATH ?>/about">About Us</a></li>
               <li class="mb-2"><a href="<?= BASE_PATH ?>/pricing">Pricing</a></li>
               <li class="mb-2"><a href="<?= BASE_PATH ?>/case-studies">Case Studies</a></li>
-              <li class="mb-2"><a href="<?= BASE_PATH ?>/blog">Blog</a></li>
+              <?php if (Blog::enabled()): ?><li class="mb-2"><a href="<?= BASE_PATH ?>/blog">Blog</a></li><?php endif; ?>
               <li class="mb-2"><a href="<?= BASE_PATH ?>/gallery">Gallery</a></li>
               <li class="mb-2"><a href="<?= BASE_PATH ?>/help">Help Centre</a></li>
               <li class="mb-2"><a href="<?= BASE_PATH ?>/faqs">FAQs</a></li>

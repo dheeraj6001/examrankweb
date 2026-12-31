@@ -5,27 +5,27 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 class CI_Input
 {
-    public function get(?string $key = null, mixed $default = null): mixed
+    public function get(?string $key = null, $default = null)
     {
         return $this->fetch($_GET, $key, $default);
     }
 
-    public function post(?string $key = null, mixed $default = null): mixed
+    public function post(?string $key = null, $default = null)
     {
         return $this->fetch($_POST, $key, $default);
     }
 
-    public function post_get(string $key, mixed $default = null): mixed
+    public function post_get(string $key, $default = null)
     {
         return $this->post($key) ?? $this->get($key, $default);
     }
 
-    public function server(string $key, mixed $default = null): mixed
+    public function server(string $key, $default = null)
     {
         return $_SERVER[strtoupper($key)] ?? $default;
     }
 
-    public function cookie(?string $key = null, mixed $default = null): mixed
+    public function cookie(?string $key = null, $default = null)
     {
         return $this->fetch($_COOKIE, $key, $default);
     }
@@ -66,7 +66,7 @@ class CI_Input
     }
 
     /** Fetch one value (or all) from an input array; strings are trimmed of control characters. */
-    private function fetch(array $source, ?string $key, mixed $default): mixed
+    private function fetch(array $source, ?string $key, $default)
     {
         if ($key === null) {
             return $this->clean($source);
@@ -74,7 +74,7 @@ class CI_Input
         return array_key_exists($key, $source) ? $this->clean($source[$key]) : $default;
     }
 
-    private function clean(mixed $value): mixed
+    private function clean($value)
     {
         if (is_array($value)) {
             return array_map([$this, 'clean'], $value);

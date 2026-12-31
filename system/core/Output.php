@@ -10,31 +10,31 @@ class CI_Output
     private array $headers = [];
     private string $mime = 'text/html';
 
-    public function set_status_header(int $code = 200): static
+    public function set_status_header(int $code = 200): self
     {
         $this->status = $code;
         return $this;
     }
 
-    public function set_header(string $header): static
+    public function set_header(string $header): self
     {
         $this->headers[] = $header;
         return $this;
     }
 
-    public function set_content_type(string $mime, string $charset = 'UTF-8'): static
+    public function set_content_type(string $mime, string $charset = 'UTF-8'): self
     {
         $this->mime = $mime . '; charset=' . $charset;
         return $this;
     }
 
-    public function set_output(string $output): static
+    public function set_output(string $output): self
     {
         $this->body = $output;
         return $this;
     }
 
-    public function append_output(string $output): static
+    public function append_output(string $output): self
     {
         $this->body .= $output;
         return $this;
@@ -45,14 +45,14 @@ class CI_Output
         return $this->body;
     }
 
-    public function set_json(mixed $data, int $status = 200): static
+    public function set_json($data, int $status = 200): self
     {
         return $this->set_status_header($status)
             ->set_content_type('application/json')
             ->set_output(json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
     }
 
-    public function redirect(string $url, int $code = 302): never
+    public function redirect(string $url, int $code = 302): void
     {
         if (! is_cli()) {
             header('Location: ' . $url, true, $code);

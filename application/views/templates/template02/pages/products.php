@@ -8,7 +8,7 @@
 
 <?php $this->start('content'); ?>
 
-<?php $ui['page_hero']('Every tool, one login', 'Search or filter the toolkit. Every tool runs in your browser; start with the free ones and unlock the rest with one Pro plan.', crumb: 'All tools', eyebrow: 'The toolkit'); ?>
+<?php $ui['page_hero']('Every tool, one login', 'Search or filter the toolkit. Every tool runs in your browser; start with the free ones and unlock the rest with one Pro plan.', 'All tools', 'The toolkit'); ?>
 
 
 <section class="ps-section-sm">
@@ -32,7 +32,7 @@
       <?php foreach (jlist(($psofts_tools ?? null)) as $t): ?>
 
       <div class="col-sm-6 col-lg-4" data-category="<?= e(jget($t, 'category')) ?>" data-free="<?= e((jget($t, 'free') ? 1 : 0)) ?>" data-search="<?= e(mb_strtolower((string) (((((((jget($t, 'name') . ' ') . jget($t, 'tagline')) . ' ') . jget($t, 'description')) . ' ') . jget($t, 'category_name'))))) ?>">
-        <?php $ui['tool_card']($t, heading: 'h2'); ?>
+        <?php $ui['tool_card']($t, 'h2'); ?>
 
       </div>
       <?php endforeach; ?>

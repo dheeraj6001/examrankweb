@@ -4,8 +4,30 @@ declare(strict_types=1);
 defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
- * Core helper functions (PHP 8+).
+ * Core helper functions (PHP 7.4 and 8).
  */
+
+// String functions PHP 8 has built in, for PHP 7.4.
+if (! function_exists('str_contains')) {
+    function str_contains(string $haystack, string $needle): bool
+    {
+        return $needle === '' || strpos($haystack, $needle) !== false;
+    }
+}
+
+if (! function_exists('str_starts_with')) {
+    function str_starts_with(string $haystack, string $needle): bool
+    {
+        return strncmp($haystack, $needle, strlen($needle)) === 0;
+    }
+}
+
+if (! function_exists('str_ends_with')) {
+    function str_ends_with(string $haystack, string $needle): bool
+    {
+        return $needle === '' || substr($haystack, -strlen($needle)) === $needle;
+    }
+}
 
 if (! function_exists('get_instance')) {
     /** Return the running controller (the "CI" super object). */
@@ -32,14 +54,15 @@ if (! function_exists('load_config')) {
 }
 
 if (! function_exists('config_item')) {
-    function config_item(string $key): mixed
+    function config_item(string $key)
     {
-        return get_instance()?->config->item($key);
+        $CI = get_instance();
+        return $CI === null ? null : $CI->config->item($key);
     }
 }
 
 if (! function_exists('html_escape')) {
-    function html_escape(mixed $var, bool $double_encode = true): mixed
+    function html_escape($var, bool $double_encode = true)
     {
         if (is_array($var)) {
             return array_map(static fn($v) => html_escape($v, $double_encode), $var);
@@ -92,7 +115,7 @@ if (! function_exists('set_status_header')) {
 
 if (! function_exists('render_error')) {
     /** Render application/views/errors/html|cli/<template>.php and stop. */
-    function render_error(string $template, string $heading, string $message, int $status): never
+    function render_error(string $template, string $heading, string $message, int $status): void
     {
         set_status_header($status);
         $dir = is_cli() ? 'cli' : 'html';
@@ -108,7 +131,7 @@ if (! function_exists('render_error')) {
 }
 
 if (! function_exists('show_error')) {
-    function show_error(string $message, int $status_code = 500, string $heading = 'An Error Was Encountered'): never
+    function show_error(string $message, int $status_code = 500, string $heading = 'An Error Was Encountered'): void
     {
         log_message('error', $message);
         render_error('error_general', $heading, $message, $status_code);
@@ -116,7 +139,7 @@ if (! function_exists('show_error')) {
 }
 
 if (! function_exists('show_404')) {
-    function show_404(string $page = '', bool $log = true): never
+    function show_404(string $page = '', bool $log = true): void
     {
         if ($log) {
             log_message('error', '404 Page Not Found: ' . $page);

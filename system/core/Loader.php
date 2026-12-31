@@ -8,9 +8,11 @@ class CI_Loader
     private array $loadedHelpers = [];
     private array $viewVars = [];
     private int $obLevel;
+    private CI_Controller $CI;
 
-    public function __construct(private CI_Controller $CI)
+    public function __construct(CI_Controller $CI)
     {
+        $this->CI = $CI;
         $this->obLevel = ob_get_level();
     }
 
@@ -35,14 +37,14 @@ class CI_Loader
 
     private array $packages = [];
 
-    public function add_package_path(string $path): static
+    public function add_package_path(string $path): self
     {
         $this->packages[] = rtrim($path, '/\\') . '/';
         return $this;
     }
 
     /** $this->load->view('name', ['key' => 'value'], false)  — pass true as 3rd argument to return the HTML. */
-    public function view(string $view, array $data = [], bool $return = false): string|static
+    public function view(string $view, array $data = [], bool $return = false)
     {
         $file = $this->find('views', $view) ?? show_error('Unable to load the requested view: ' . $view);
         $this->viewVars = array_merge($this->viewVars, $data);
@@ -67,13 +69,13 @@ class CI_Loader
     }
 
     /** Share variables with every view loaded afterwards. */
-    public function vars(array|string $vars, mixed $value = null): static
+    public function vars($vars, $value = null): self
     {
         $this->viewVars = array_merge($this->viewVars, is_array($vars) ? $vars : [$vars => $value]);
         return $this;
     }
 
-    public function helper(string|array $helpers): static
+    public function helper($helpers): self
     {
         foreach ((array) $helpers as $name) {
             $name = strtolower(str_replace('_helper', '', $name)) . '_helper';
@@ -95,7 +97,7 @@ class CI_Loader
     }
 
     /** Load a class from application/libraries (and extend it with MY_ if present). */
-    public function library(string $name, array $params = [], ?string $alias = null): static
+    public function library(string $name, array $params = [], ?string $alias = null): self
     {
         $property = $alias ?? strtolower($name);
         if (isset($this->CI->$property)) {
@@ -108,7 +110,7 @@ class CI_Loader
         return $this;
     }
 
-    public function model(string $name, ?string $alias = null): static
+    public function model(string $name, ?string $alias = null): self
     {
         $property = $alias ?? basename($name);
         if (isset($this->CI->$property)) {
@@ -121,7 +123,7 @@ class CI_Loader
         return $this;
     }
 
-    public function config(string $file, bool $sections = false): static
+    public function config(string $file, bool $sections = false): self
     {
         $this->CI->config->load($file, $sections);
         return $this;

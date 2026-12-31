@@ -32,7 +32,7 @@
         <ul>
           <li><a href="<?= BASE_PATH ?>/about">About</a></li>
           <li><a href="<?= BASE_PATH ?>/pricing">Pricing</a></li>
-          <li><a href="<?= BASE_PATH ?>/blog">Blog</a></li>
+          <?php if (Blog::enabled()): ?><li><a href="<?= BASE_PATH ?>/blog">Blog</a></li><?php endif; ?>
           <li><a href="<?= BASE_PATH ?>/contact-us">Contact</a></li>
           <li><a href="<?= BASE_PATH ?>/products">All tools</a></li>
           <li><a href="https://examrankers.com" rel="noopener">ExamRankers – online exams</a></li>

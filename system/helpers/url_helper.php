@@ -4,7 +4,7 @@ declare(strict_types=1);
 defined('BASEPATH') or exit('No direct script access allowed');
 
 if (! function_exists('site_url')) {
-    function site_url(string|array $uri = '', ?string $protocol = null): string
+    function site_url($uri = '', ?string $protocol = null): string
     {
         return get_instance()->config->site_url($uri, $protocol);
     }
@@ -34,7 +34,7 @@ if (! function_exists('uri_string')) {
 }
 
 if (! function_exists('anchor')) {
-    function anchor(string $uri = '', string $title = '', array|string $attributes = ''): string
+    function anchor(string $uri = '', string $title = '', $attributes = ''): string
     {
         $href = preg_match('#^(\w+:)?//#i', $uri) || str_starts_with($uri, '#') || str_starts_with($uri, 'mailto:') ? $uri : site_url($uri);
         $title = $title === '' ? $href : $title;
@@ -43,7 +43,7 @@ if (! function_exists('anchor')) {
 }
 
 if (! function_exists('redirect')) {
-    function redirect(string $uri = '', int $code = 302): never
+    function redirect(string $uri = '', int $code = 302): void
     {
         $url = preg_match('#^https?://#i', $uri) ? $uri : site_url($uri);
         get_instance()->output->redirect($url, $code);
@@ -61,7 +61,7 @@ if (! function_exists('url_title')) {
 }
 
 if (! function_exists('_attrs')) {
-    function _attrs(array|string $attributes): string
+    function _attrs($attributes): string
     {
         if (is_string($attributes)) {
             return $attributes === '' ? '' : ' ' . $attributes;

@@ -1,19 +1,50 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-/** Blog posts from the API (GET /api/blog), prepared for the templates. */
+/** Blog posts from the API, prepared for the templates: by API key (GET /api/blogs)
+    when the domain has a key in config users, else by site name (GET /api/blog). */
 class Blog
 {
-    /** Site name the API filters posts by, per template (config blog_sites). */
+    /** Site whose posts each template shows on a domain without an API key. */
+    private const SITES = ['template01' => 'examrankers.com', 'template02' => 'psofts.com'];
+
+    /** Whether the active template has a blog page. */
+    public static function enabled(): bool
+    {
+        return is_file(VIEWPATH . 'templates/' . get_instance()->config->item('active_theme') . '/pages/blog.php');
+    }
+
     private static function site(): string
     {
-        $ci = get_instance();
-        return ($ci->config->item('blog_sites') ?: [])[$ci->config->item('active_theme')] ?? SITE_HOST;
+        return self::SITES[get_instance()->config->item('active_theme')] ?? SITE_HOST;
+    }
+
+    private static function usesKey(): bool
+    {
+        return (bool) get_instance()->config->item('active_key');
+    }
+
+    /** The key goes in a header, so it never reaches the visitor or the error log. */
+    private static function byKey(string $path, array $query = []): ?array
+    {
+        return Site_api::get('/api/blogs' . $path, $query, ['X-API-Key: ' . get_instance()->config->item('active_key')]);
+    }
+
+    /** Keyed posts have ready dates and reading time under other names. */
+    private static function fromKey(array $post): array
+    {
+        $out = self::forPage($post + ['created_at' => $post['date'] ?? null, 'updated_at' => $post['updated'] ?? null]);
+        $out['reading_minutes'] = $post['reading_minutes'] ?? $out['reading_minutes'];
+        return $out;
     }
 
     /** @return array{0: array, 1: int} posts of one page, and the total */
     public static function list(int $page, string $category = '', int $limit = BLOG_PAGE_SIZE): array
     {
+        if (self::usesKey()) {
+            $res = self::byKey('/posts', ['page' => $page, 'limit' => $limit, 'category' => $category]);
+            return [array_map([self::class, 'fromKey'], $res['results'] ?? []), (int) ($res['total'] ?? 0)];
+        }
         $res = Site_api::get('/api/blog/', ['page' => $page, 'limit' => $limit, 'category' => $category, 'site' => self::site()]);
         $posts = array_map([self::class, 'forPage'], $res['results'] ?? []);
         return [$posts, (int) ($res['total'] ?? 0)];
@@ -21,11 +52,18 @@ class Blog
 
     public static function categories(): array
     {
+        if (self::usesKey()) {
+            return self::byKey('/categories')['results'] ?? [];
+        }
         return Site_api::get('/api/blog/categories', ['site' => self::site()])['categories'] ?? [];
     }
 
     public static function find(string $slug): ?array
     {
+        if (self::usesKey()) {
+            $res = self::byKey('/posts/' . rawurlencode($slug));
+            return !empty($res['result']) ? self::fromKey($res['result']) : null;
+        }
         $res = Site_api::get('/api/blog/' . rawurlencode($slug), ['site' => self::site()]);
         return !empty($res['status']) && !empty($res['results']) ? self::forPage($res['results']) : null;
     }
@@ -85,6 +123,29 @@ class Blog
             'cover' => $cover % 6,
             'content_html' => self::sanitize($content),
         ]);
+    }
+
+    /**
+     * Gives every <h2> an id so a contents list can link to it.
+     * @return array{0: string, 1: array<string, string>} the HTML, and id => heading text
+     */
+    public static function contents(string $html): array
+    {
+        $toc = [];
+        $html = preg_replace_callback('#<h2\b([^>]*)>(.*?)</h2>#is', function ($m) use (&$toc) {
+            $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($m[2]), ENT_QUOTES, 'UTF-8')));
+            if ($text === '') {
+                return $m[0];
+            }
+            $base = trim(preg_replace('/[^\p{L}\p{M}\p{N}]+/u', '-', mb_strtolower($text)), '-') ?: 'section';
+            for ($id = $base, $n = 2; isset($toc[$id]); $n++) {
+                $id = "$base-$n";
+            }
+            $toc[$id] = $text;
+            $attrs = preg_replace('#\sid\s*=\s*("[^"]*"|\'[^\']*\'|\S+)#i', '', $m[1]);
+            return '<h2 id="' . e($id) . '"' . $attrs . '>' . $m[2] . '</h2>';
+        }, $html) ?? $html;
+        return [$html, $toc];
     }
 
     private static function date($value): ?DateTimeImmutable

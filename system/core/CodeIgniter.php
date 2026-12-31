@@ -4,13 +4,13 @@ declare(strict_types=1);
 defined('BASEPATH') or exit('No direct script access allowed');
 
 /**
- * Lightweight CodeIgniter-style core for PHP 8.0+ (tested on 8.3).
+ * Lightweight CodeIgniter-style core for PHP 7.4 and 8 (tested on 7.4 and 8.3).
  * Frontend-only: routing, controllers, views, config, helpers, models, libraries.
  */
 const CI_VERSION = '4.0.0-lite';
 
-if (PHP_VERSION_ID < 80000) {
-    exit('This system folder requires PHP 8.0 or newer.');
+if (PHP_VERSION_ID < 70400) {
+    exit('This system folder requires PHP 7.4 or newer.');
 }
 
 require_once BASEPATH . 'core/Common.php';

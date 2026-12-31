@@ -12,6 +12,9 @@ class Seo
             $file = VIEWPATH . 'templates/' . get_instance()->config->item('active_theme') . '/data/seo.php';
             self::$data = is_file($file) ? require $file : [];
             self::$data += ['brand' => [], 'pages' => [], 'redirects' => [], 'robots_disallow' => [], 'ai_crawlers' => []];
+            if (!Blog::enabled()) {
+                unset(self::$data['pages']['blog']);
+            }
         }
         return self::$data;
     }

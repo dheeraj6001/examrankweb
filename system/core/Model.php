@@ -7,7 +7,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 #[AllowDynamicProperties]
 class CI_Model
 {
-    public function __get(string $name): mixed
+    public function __get(string $name)
     {
         return get_instance()->$name ?? null;
     }

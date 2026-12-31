@@ -14,27 +14,29 @@ class MY_Controller extends CI_Controller {
 	{
 		parent::__construct();
 
-		$this->theme     = $this->detect_theme();
+		$site            = $this->detect_site();
+		$this->theme     = $site['template'];
 		$this->theme_dir = 'templates/' . $this->theme . '/';
 		$this->config->set_item('active_theme', $this->theme);
+		$this->config->set_item('active_key', $site['key'] ?? '');
 	}
 
-	/** Pick the template from the full domain using $config['themes'] (exact domain, then parent domains). */
-	protected function detect_theme()
+	/** This domain's entry in $config['users'] (exact domain, then parent domains), or the default theme. */
+	private function detect_site()
 	{
-		$host   = strtolower(preg_replace('/:\d+$/', '', (string) $this->input->server('HTTP_HOST', '')));
-		$host   = preg_replace('/^www\./', '', $host);
-		$themes = $this->config->item('themes') ?: array();
+		$host  = strtolower(preg_replace('/:\d+$/', '', (string) $this->input->server('HTTP_HOST', '')));
+		$host  = preg_replace('/^www\./', '', $host);
+		$sites = $this->config->item('users') ?: array();
 
 		$parts = explode('.', $host);
 		while ($parts) {
-			$name = $themes[implode('.', $parts)] ?? NULL;
-			if ($name !== NULL && is_dir(VIEWPATH . 'templates/' . $name)) {
-				return $name;
+			$site = $sites[implode('.', $parts)] ?? NULL;
+			if ($site !== NULL && is_dir(VIEWPATH . 'templates/' . $site['template'])) {
+				return $site;
 			}
 			array_shift($parts);
 		}
-		return $this->config->item('default_theme');
+		return array('template' => $this->config->item('default_theme'));
 	}
 
 	/**

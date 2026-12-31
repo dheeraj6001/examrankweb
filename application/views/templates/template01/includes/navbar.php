@@ -13,7 +13,7 @@
         <li class="nav-item"><a class="nav-link" href="<?= BASE_PATH ?>/products">Products</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= BASE_PATH ?>/pricing">Pricing</a></li>
         <li class="nav-item"><a class="nav-link" href="<?= BASE_PATH ?>/case-studies">Case Studies</a></li>
-        <li class="nav-item"><a class="nav-link" href="<?= BASE_PATH ?>/blog">Blog</a></li>
+        <?php if (Blog::enabled()): ?><li class="nav-item"><a class="nav-link" href="<?= BASE_PATH ?>/blog">Blog</a></li><?php endif; ?>
         <li class="nav-item"><a class="nav-link" href="<?= BASE_PATH ?>/contact">Contact Us</a></li>
       </ul>
       <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">

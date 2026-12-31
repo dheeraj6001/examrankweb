@@ -8,6 +8,8 @@ defined('BASEPATH') or exit('No direct script access allowed');
  */
 class CI_Router
 {
+    private CI_URI $uri;
+
     public string $directory = '';
     public string $class = '';
     public string $method = 'index';
@@ -16,8 +18,9 @@ class CI_Router
 
     private const PLACEHOLDERS = ['(:any)' => '(.+)', '(:num)' => '([0-9]+)', '(:segment)' => '([^/]+)', '(:alpha)' => '([a-zA-Z]+)', '(:alphanum)' => '([a-zA-Z0-9]+)'];
 
-    public function __construct(private CI_URI $uri)
+    public function __construct(CI_URI $uri)
     {
+        $this->uri = $uri;
         $this->routes = load_config('routes', 'route');
         $this->resolve();
     }

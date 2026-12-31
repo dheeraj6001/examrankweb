@@ -8,7 +8,7 @@
 
 <?php $this->start('content'); ?>
 
-<?php $ui['page_hero']('Software shouldn\'t need a setup guide', 'We build small, focused tools that run in your browser: no installs, no uploads, no waiting. One account unlocks all of them.', crumb: 'About', eyebrow: 'About psofts'); ?>
+<?php $ui['page_hero']('Software shouldn\'t need a setup guide', 'We build small, focused tools that run in your browser: no installs, no uploads, no waiting. One account unlocks all of them.', 'About', 'About psofts'); ?>
 
 
 <section class="ps-section">

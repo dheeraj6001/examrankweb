@@ -37,7 +37,7 @@ class Pages extends MY_Controller {
 
 	public function blog()
 	{
-		if ( ! is_file(VIEWPATH . $this->theme_dir . 'pages/blog.php')) {
+		if ( ! Blog::enabled()) {
 			return $this->not_found();
 		}
 		$page     = max(1, (int) $this->input->get('page', 1));
@@ -68,7 +68,7 @@ class Pages extends MY_Controller {
 
 	public function post($slug = '')
 	{
-		$post = is_file(VIEWPATH . $this->theme_dir . 'blog_post.php') ? Blog::find($slug) : null;
+		$post = Blog::enabled() && is_file(VIEWPATH . $this->theme_dir . 'blog_post.php') ? Blog::find($slug) : null;
 		if ( ! $post) {
 			return $this->not_found();
 		}
@@ -86,7 +86,7 @@ class Pages extends MY_Controller {
 
 	public function sitemap()
 	{
-		$this->send(Seo::sitemap(Blog::all()), 200, 'application/xml');
+		$this->send(Seo::sitemap(Blog::enabled() ? Blog::all() : array()), 200, 'application/xml');
 	}
 
 	public function llms()

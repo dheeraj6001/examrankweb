@@ -4,22 +4,22 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 /* Small helpers the converted (Jinja-style) templates rely on. */
 if (!function_exists('jget')) {
     /** a.b / a['b'] without notices: null when missing. */
-    function jget(mixed $o, mixed $k): mixed
+    function jget($o, $k)
     {
         if (is_array($o)) {
             return $o[$k] ?? null;
         }
         return is_object($o) ? ($o->$k ?? null) : null;
     }
-    function jlist(mixed $v): array
+    function jlist($v): array
     {
         return is_array($v) ? array_values($v) : [];
     }
-    function jlen(mixed $v): int
+    function jlen($v): int
     {
         return is_array($v) ? count($v) : mb_strlen((string) $v);
     }
-    function jin(mixed $needle, mixed $hay): bool
+    function jin($needle, $hay): bool
     {
         return is_array($hay) ? in_array($needle, $hay, false) : str_contains((string) $hay, (string) $needle);
     }
@@ -29,15 +29,15 @@ if (!function_exists('jget')) {
         return $b === null ? ($a > 0 ? range(0, $a - 1) : []) : ($b > $a ? range($a, $b - 1) : []);
     }
     /** selectattr('free') / selectattr('category', 'equalto', 'x') */
-    function jselectattr(mixed $list, string $attr, ?string $test = null, mixed $value = null): array
+    function jselectattr($list, string $attr, ?string $test = null, $value = null): array
     {
         return array_values(array_filter(jlist($list), static fn($i) => $test === 'equalto' ? jget($i, $attr) == $value : (bool) jget($i, $attr)));
     }
-    function jmap(mixed $list, string $attr): array
+    function jmap($list, string $attr): array
     {
         return array_map(static fn($i) => jget($i, $attr), jlist($list));
     }
-    function jsum(mixed $list, string $attr): float|int
+    function jsum($list, string $attr)
     {
         return array_sum(jmap($list, $attr));
     }

@@ -8,7 +8,7 @@
 
 <?php $this->start('content'); ?>
 
-<?php $ui['page_hero']('Get in touch', 'Questions, feedback, a team plan or a custom tool? Send us a message, or reach us directly on WhatsApp.', crumb: 'Contact', eyebrow: 'Contact'); ?>
+<?php $ui['page_hero']('Get in touch', 'Questions, feedback, a team plan or a custom tool? Send us a message, or reach us directly on WhatsApp.', 'Contact', 'Contact'); ?>
 
 
 <section class="ps-section-sm">

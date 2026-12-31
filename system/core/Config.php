@@ -19,7 +19,7 @@ class CI_Config
         }
     }
 
-    public function item(string $key, ?string $index = null): mixed
+    public function item(string $key, ?string $index = null)
     {
         if ($index !== null) {
             return $this->config[$index][$key] ?? null;
@@ -27,7 +27,7 @@ class CI_Config
         return $this->config[$key] ?? null;
     }
 
-    public function set_item(string $key, mixed $value): void
+    public function set_item(string $key, $value): void
     {
         $this->config[$key] = $value;
     }
@@ -52,7 +52,7 @@ class CI_Config
         return rtrim((string) $this->config['base_url'], '/') . '/' . ltrim($uri, '/');
     }
 
-    public function site_url(string|array $uri = '', ?string $protocol = null): string
+    public function site_url($uri = '', ?string $protocol = null): string
     {
         $uri = is_array($uri) ? implode('/', $uri) : trim($uri, '/');
         $url = $this->base_url();

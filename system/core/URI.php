@@ -15,7 +15,7 @@ class CI_URI
     }
 
     /** segment(1) is the first segment. */
-    public function segment(int $n, mixed $default = null): mixed
+    public function segment(int $n, $default = null)
     {
         return $this->segments[$n - 1] ?? $default;
     }
@@ -75,8 +75,8 @@ class CI_URI
 }
 
 /** Config is needed before the controller exists, so read it straight from the Config object. */
-function get_instance_config(string $key): mixed
+function get_instance_config(string $key)
 {
     global $CFG;
-    return $CFG?->item($key);
+    return $CFG === null ? null : $CFG->item($key);
 }

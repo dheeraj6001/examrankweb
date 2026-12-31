@@ -27,24 +27,22 @@ $config['cookie_secure']   = FALSE;
 $config['cookie_httponly'] = TRUE;
 $config['cookie_samesite'] = 'Lax';
 
-// Template per full domain (port and leading "www." are ignored).
+// Template and blog API key per full domain (port and leading "www." are ignored).
 //   exam.com        -> exact match
 //   exam.marster.com -> exact match; if not listed, falls back to marster.com, then com
-$config['themes'] = array(
-	'localhost'        => 'template02',
-	'examrankers.com'  => 'template01',
-	'tools.examrankers.com' => 'template02',
-	'psofts.com'       => 'template02',
-	'exam.com'         => 'template02',
-	'exam.marster.com' => 'template02',
-	'domain.com'       => 'template01',
+// The blog shows when the template has pages/blog.php.
+// key: blog API key (superadmin > Institutes > API). It decides whose posts are shown, read from
+// API_URL. Empty or left out = the template's own blog (Blog::SITES).
+$config['users'] = array(
+	'psofts.local'          => array('template' => 'template02', 'key' => ''),
+	'examrankers.com'       => array('template' => 'template01', 'key' => '47daee51202110251b3623f43a112f3d0a11d52ac569fe9a'),
+	'tools.examrankers.com' => array('template' => 'template02', 'key' => ''),
+	'psofts.com'            => array('template' => 'template02', 'key' => ''),
+	'examrankers.local'     => array('template' => 'template01', 'key' => ''),
+	'exam.marster.com'      => array('template' => 'template02', 'key' => ''),
+	'domain.com'            => array('template' => 'template01', 'key' => ''),
 );
+
 
 // Used when the host matches nothing above.
 $config['default_theme'] = 'template01';
-
-// Which site's blog posts the API returns for each template (the API looks them up by domain).
-$config['blog_sites'] = array(
-	'template01' => 'examrankers.com',
-	'template02' => 'psofts.com',
-);

@@ -4,7 +4,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 /** Reads JSON from the API server (API_URL). Returns null when it can't. */
 class Site_api
 {
-    public static function get(string $path, array $query = []): ?array
+    public static function get(string $path, array $query = [], array $headers = []): ?array
     {
         $query = array_filter($query, fn ($v) => $v !== null && $v !== '');
         $url = API_URL . $path . ($query ? '?' . http_build_query($query) : '');
@@ -13,7 +13,7 @@ class Site_api
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => API_TIMEOUT,
             CURLOPT_CONNECTTIMEOUT => 4,
-            CURLOPT_HTTPHEADER => ['Accept: application/json'],
+            CURLOPT_HTTPHEADER => array_merge(['Accept: application/json'], $headers),
         ]);
         $body = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);

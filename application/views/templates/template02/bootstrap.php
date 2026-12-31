@@ -42,8 +42,9 @@ if (!function_exists('psofts_tool')) {
                 $rest[] = $t;
             }
         }
-        usort($rest, static fn($a, $b) => (int) !$a['free'] <=> (int) !$b['free']);
-        return array_slice(array_merge($same, $rest), 0, $limit);
+        $free = array_filter($rest, static fn($t) => $t['free']);
+        $paid = array_filter($rest, static fn($t) => !$t['free']);
+        return array_slice(array_merge($same, $free, $paid), 0, $limit);
     }
 }
 

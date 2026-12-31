@@ -8,7 +8,7 @@
 
 <?php $this->start('content'); ?>
 
-<?php $ui['page_hero']('Simple, transparent pricing', 'Start free. Unlock every paid tool with a Pro pass, or buy only the tools you need. Prepaid in rupees, nothing renews by itself.', crumb: 'Pricing', eyebrow: 'Pricing'); ?>
+<?php $ui['page_hero']('Simple, transparent pricing', 'Start free. Unlock every paid tool with a Pro pass, or buy only the tools you need. Prepaid in rupees, nothing renews by itself.', 'Pricing', 'Pricing'); ?>
 
 
 <section class="ps-section-sm">
